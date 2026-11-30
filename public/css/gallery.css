@@ -96,6 +96,11 @@
   text-align: center;
 }
 
+.gallery-card-body .piece-id {
+  color: #2c1a10;
+  font-weight: 700;
+}
+
 .gallery-card h2 {
   margin: 0 0 0.25rem;
   font-size: 1.25rem;

@@ -196,6 +196,16 @@
       color: #f5e8c7;
     }
 
+    .piece-inquiry {
+      margin-top: 0.75rem;
+      color: #f5e8c7;
+    }
+
+    .piece-inquiry a {
+      color: inherit;
+      text-decoration: underline;
+    }
+
     @media (max-width: 760px) {
       body.piece-body {
         padding-inline: 0;
@@ -290,6 +300,7 @@
         const selectedImage = images.find(image => image.type === params.get("view")) || images[0];
         const heroImage = selectedImage?.src || "";
         const heroType = selectedImage?.type || "top";
+        const inquirySubject = encodeURIComponent(`ClaycrazE inquiry — ${id}`);
 
         container.innerHTML = `
           <div class="piece-grid">
@@ -377,6 +388,11 @@
                 </div>
 
               ` : ""}
+
+              <p class="piece-inquiry">
+                <a href="mailto:jim@claycraze.com?subject=${inquirySubject}">Ask about this pot</a>
+                <span> · Local pickup only</span>
+              </p>
 
             </aside>
 
