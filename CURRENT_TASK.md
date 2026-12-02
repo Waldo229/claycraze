@@ -1,3 +1,7 @@
+## 2026-12-01 - Link to the Claycraze Facebook Page
+
+Updated the Facebook link in `public/index.html` to the Page address Jim supplied. Verified that the homepage change is limited to the Facebook URL. Jim requested publication. Verify the live homepage after the production deployment.
+
 ## 2026-11-18 - Restore Mission Control narration on reload
 
 Mission Control restored the bridge's mission status without restoring its

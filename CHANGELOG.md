@@ -1,3 +1,7 @@
+## 2026-12-01 - Claycraze Facebook Page link
+
+The homepage Facebook link now points to the Claycraze Page at `facebook.com/stonebowls`.
+
 ## 2026-11-18 - Restore Mission Control narration
 
 The GENE Narration tab restores the mission message after connecting and shows
