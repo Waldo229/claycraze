@@ -810,7 +810,7 @@ if (isset($_GET['firing_notes'])) {
         <h1 class="mc-title"><a href="/mission-control/" data-mc-link>Mission Control</a></h1>
         <p class="mc-subtitle">
           Define the target. Set the time. Verify readiness. GENE reports its own condition;
-          the human alone decides launch or hold.
+          you decide GO or NO-GO and confirm actual ignition separately.
         </p>
       </header>
 
@@ -849,6 +849,12 @@ if (isset($_GET['firing_notes'])) {
 
           <div class="validation-note" id="missionValidation"></div>
 
+          <div class="button-row">
+            <button type="button" class="mc-button" id="savePlan" disabled
+              data-owner="<?= hash('sha256', $user) ?>">SAVE PLAN &amp; START COUNTDOWN</button>
+          </div>
+          <p class="inline-note" id="planFeedback" role="status">Plans save in this browser until you run preflight to publish them.</p>
+          <h3 id="clockLabel">No countdown scheduled</h3>
           <div class="countdown" aria-label="Countdown">
             <div class="count-box">
               <span class="count-value" id="days">00</span>
@@ -869,7 +875,7 @@ if (isset($_GET['firing_notes'])) {
           </div>
 
           <p class="mission-note">
-            Countdown is presentation and planning only. Ignition remains a human action.
+            At zero the clock stops. Only you can declare GO and confirm ignition.
           </p>
         </section>
 
@@ -932,8 +938,9 @@ if (isset($_GET['firing_notes'])) {
 
           <div class="button-row">
             <button class="mc-button secondary" id="evaluateButton" type="button" disabled>Run Preflight</button>
-            <button class="mc-button" id="launchButton" type="button" disabled>LAUNCH</button>
+            <button class="mc-button" id="launchButton" type="button" disabled>DECLARE GO</button>
           </div>
+          <p class="inline-note">GO records permission to proceed. After actual ignition, use Confirm Ignition in Mission Status.</p>
           <p class="inline-note" id="launchFeedback" role="status" hidden></p>
         </section>
 
@@ -1002,12 +1009,12 @@ if (isset($_GET['firing_notes'])) {
           <p class="mission-note">ABORT records the decision to end a firing; it does not operate kiln hardware. NEW MISSION must preserve the previous record.</p>
           <details><summary>Mission sequence</summary>
           <div class="narration">
-            <strong>1.</strong> Mission target named.<br>
+            <strong>1.</strong> Enter and save the firing plan.<br>
             <strong>2.</strong> Countdown begins.<br>
             <strong>3.</strong> GENE performs preflight and reports readiness.<br>
-            <strong>4.</strong> Human decides LAUNCH or HOLD.<br>
+            <strong>4.</strong> Operator declares GO, NO-GO or HOLD.<br>
             <strong>5.</strong> Human ignites kiln.<br>
-            <strong>6.</strong> GENE confirms ignition from evidence.<br>
+            <strong>6.</strong> Operator selects CONFIRM IGNITION in Mission Status.<br>
             <strong>7.</strong> Firing states and narration unfold through the mission.<br>
             <strong>8.</strong> Recovery and debrief close the record.
           </div>
@@ -1135,7 +1142,7 @@ if (isset($_GET['firing_notes'])) {
         $("noteReviewStatus").textContent = "Awaiting Cosmo's next review.";
         $("firingNotesPermalink").hidden = !id || !!savedNotesMission;
         if (!id) {
-          $("notesStatus").textContent = "Run preflight to save the plan before adding mission notes.";
+          $("notesStatus").textContent = "Run preflight to publish the plan before adding mission notes.";
           return;
         }
         $("firingNotesPermalink").href = `/mission-control/?page=firing-notes&notes_mission=${encodeURIComponent(id)}`;
@@ -1227,6 +1234,9 @@ if (isset($_GET['firing_notes'])) {
         $("refreshNotesButton").disabled = !savedNotesMission && (!missionRecord.mission_id || noteSaving);
         missionVersion = {mission_id: missionRecord.mission_id ?? null, revision: missionRecord.revision ?? 0};
         publicMissionStatus = missionRecord.mission_status || "PLANNED";
+        countdownTime = missionRecord.planned_ignition || "";
+        updateCountdown();
+        if (!canPlan()) $("planFeedback").textContent = "Plan saving requires a PLANNED mission.";
         const words = typeof missionRecord.narration === "string" ? missionRecord.narration.trim() : "";
         const hasFiring = !!missionRecord.actual_ignition ||
           ["GO", "FIRING", "OBSERVING", "UNDERWAY", "COOLING", "COMPLETE"].includes(publicMissionStatus);
@@ -1515,6 +1525,7 @@ if (isset($_GET['firing_notes'])) {
             else field.value = '';
           });
           $("sitterFitted").checked = true;
+          $("planFeedback").textContent = "Save the new plan in this browser to begin counting down.";
           geneReadiness = 'NOT READY'; lastPreflightPayload = null; geneLimitations = [];
           renderReadiness(); syncKilnLogic(); updateCountdown();
         }
@@ -1529,15 +1540,79 @@ if (isset($_GET['firing_notes'])) {
         return String(value).padStart(2, "0");
       }
 
+      const planInputs = [...document.querySelectorAll('[data-mc-page="firing-plan"] input, [data-mc-page="firing-plan"] textarea')];
+      const planKey = () => 'gene-plan-v1:' + $("savePlan").dataset.owner;
+      const planVersion = () => JSON.stringify(missionVersion);
+      let countdownTime = "";
+      const canPlan = () => COMMANDS_ENABLED && !savedNotesMission &&
+        publicMissionStatus === "PLANNED" && !missionRecord.actual_ignition;
+      function savedPlan() {
+        const plan = JSON.parse(localStorage.getItem(planKey()));
+        return plan?.version === planVersion() ? plan : null;
+      }
+      function restorePlan() {
+        if (!canPlan()) return;
+        try {
+          const plan = savedPlan();
+          if (!plan) return;
+          for (const field of planInputs) {
+            const value = plan.fields[field.id];
+            if (typeof value === "boolean" && field.matches('[type=checkbox],[type=radio]')) field.checked = value;
+            else if (typeof value === "string" && !field.matches('[type=checkbox],[type=radio]')) field.value = value;
+          }
+          countdownTime = plan.time;
+          const when = new Date(plan.time);
+          $("launchTime").value = new Date(when.getTime() - when.getTimezoneOffset()*60000).toISOString().slice(0,16);
+          $("planFeedback").textContent = "Local plan restored. Run preflight to publish it.";
+          syncKilnLogic();
+        } catch {
+          $("planFeedback").textContent = "Cannot read the local plan. Check browser storage.";
+        }
+      }
+      $("savePlan").addEventListener("click", () => {
+        if (!canPlan() || $("savePlan").disabled) return;
+        const errors = missionValidationErrors();
+        const time = new Date($("launchTime").value);
+        if (!(time.getTime() > Date.now())) errors.push("Choose a future ignition time.");
+        renderMissionValidation(errors);
+        if (errors.length) return;
+        const fields = Object.fromEntries(planInputs.map(field => [field.id,
+          field.matches('[type=checkbox],[type=radio]') ? field.checked : field.value]));
+        try {
+          localStorage.setItem(planKey(), JSON.stringify({version:planVersion(), fields, time:time.toISOString()}));
+        } catch {
+          $("planFeedback").textContent = "Plan not saved. Check browser storage and try again.";
+          return;
+        }
+        countdownTime = time.toISOString();
+        $("planFeedback").textContent = "Saved in this browser. Run preflight when ready to publish the plan.";
+        updateCountdown();
+      });
+      for (const field of planInputs) field.addEventListener("input", () => {
+        if (!canPlan()) return;
+        $("planFeedback").textContent = "Unsaved changes. The clock uses the last saved time.";
+        geneReadiness = "NOT READY";
+        lastPreflightPayload = null;
+        geneLimitations = [];
+        $("ackLimitations").checked = false;
+        renderReadiness();
+      });
+
       function updateCountdown() {
-        const raw = $("launchTime").value;
+        const counting = ["PLANNED", "GO"].includes(publicMissionStatus) && !missionRecord.actual_ignition;
+        const raw = counting && Number.isFinite(Date.parse(countdownTime)) ? countdownTime : "";
+        $("clockLabel").textContent = !counting ? "Countdown inactive · " + publicMissionStatus :
+          !raw ? "No countdown scheduled" : Date.parse(raw) > Date.now() ?
+          "T-minus · " + new Date(raw).toLocaleString() : publicMissionStatus === "GO" ?
+          "T-minus zero · Awaiting operator confirmation of ignition" : "T-minus zero · Awaiting GO";
+
         if (!raw) {
           ["days", "hours", "minutes", "seconds"].forEach((id) => $(id).textContent = "00");
           return;
         }
 
         const delta = Math.max(0, new Date(raw).getTime() - Date.now());
-        const totalSeconds = Math.floor(delta / 1000);
+        const totalSeconds = Math.ceil(delta / 1000);
 
         $("days").textContent = pad(Math.floor(totalSeconds / 86400));
         $("hours").textContent = pad(Math.floor((totalSeconds % 86400) / 3600));
@@ -1682,6 +1757,7 @@ if (isset($_GET['firing_notes'])) {
         }
 
         const requestPending = preflightInProgress || launchInProgress;
+        $("savePlan").disabled = !canPlan() || requestPending;
         $("evaluateButton").disabled = !COMMANDS_ENABLED || requestPending ||
           !["PLANNED", "NO-GO", "HOLD"].includes(publicMissionStatus);
         $("launchButton").disabled = !COMMANDS_ENABLED || requestPending || !enabled ||
@@ -1753,6 +1829,8 @@ if (isset($_GET['firing_notes'])) {
         }
 
         const target = buildPreflightTarget();
+        const planName = $("missionName").value;
+        const planTime = $("launchTime").value;
 
         statusRows.forEach((row) => {
           row.classList.remove("ok", "limit", "block");
@@ -1771,7 +1849,7 @@ if (isset($_GET['firing_notes'])) {
           url.searchParams.set("sitter_requirement", sitterRequirement);
 
           const payload = await bridgeRequest(url);
-          if (target !== buildPreflightTarget()) throw new Error('The firing plan changed during preflight. Run it again for the current plan.');
+          if (target !== buildPreflightTarget() || planName !== $("missionName").value || planTime !== $("launchTime").value) throw new Error('The firing plan changed during preflight. Run it again for the current plan.');
           // An older COSMO bridge must never silently omit this readiness check.
           const sitterCheck = payload.checks?.find(check => check.name === "KILN SITTER POSITION");
           if (payload.sitter_readiness_version !== 1 || payload.sitter_requirement !== sitterRequirement || !sitterCheck) {
@@ -1823,10 +1901,19 @@ if (isset($_GET['firing_notes'])) {
 
           showLaunchFeedback("Saving preflight results…");
           try {
-            await publishPublicMission(publicMissionStatus, publicNarration);
+            const version = planVersion();
+            const published = await publishPublicMission(publicMissionStatus, publicNarration);
+            if (published.mission_record) {
+              try {
+                if (JSON.parse(localStorage.getItem(planKey()))?.version === version) localStorage.removeItem(planKey());
+              } catch { /* Storage may be disabled. The bridge record takes priority. */ }
+              $("planFeedback").textContent = "Plan published with preflight results.";
+            }
             showLaunchFeedback("");
             $("narration").innerHTML += '<br>Public mission record transmitted and verified.';
           } catch (publishError) {
+            geneReadiness = "NOT READY";
+            renderReadiness();
             showLaunchFeedback("Could not finish saving preflight results. " + publishError.message);
             $("narration").innerHTML +=
               `<br><br><span style="color:var(--gene-amber);">Public transmission failed: ${publishError.message}</span>`;
@@ -1918,6 +2005,8 @@ if (isset($_GET['firing_notes'])) {
           });
           syncKilnLogic(); updateCountdown();
           syncMission(record);
+          restorePlan();
+          updateCountdown();
           $("clearanceStatus").textContent = 'Operator clearance verified. Local bridge connected.';
         } catch (error) {
           COMMANDS_ENABLED = false;

@@ -1,3 +1,9 @@
+## 2026-12-15 - Separate planning, GO and ignition
+
+Changed public/mission-control/index.php. Save Plan & Start Countdown saves only the firing plan in browser storage for the cleared operator and current mission revision. Run Preflight remains the publication step. Declare GO sends GO. Confirm Ignition remains separate.
+
+Executed the inline script in Node with simulated controls, clock, storage and bridge. Checked missing fields, save, reload, mission isolation, zero, preflight publication, GO and FIRING. No ignition command issued. Check the protected page with Firefox and a test bridge before deployment. PHP and full browser testing remain pending.
+
 ## 2026-12-01 - Link to the Claycraze Facebook Page
 
 Updated the Facebook link in `public/index.html` to the Page address Jim supplied. Verified that the homepage change is limited to the Facebook URL. Jim requested publication. Verify the live homepage after the production deployment.

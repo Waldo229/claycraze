@@ -1,3 +1,7 @@
+## 2026-12-15 - Separate planning, GO and ignition
+
+Mission Control now saves a local countdown before preflight. Declare GO replaces Launch. The clock waits at zero for an operator decision.
+
 ## 2026-12-01 - Claycraze Facebook Page link
 
 The homepage Facebook link now points to the Claycraze Page at `facebook.com/stonebowls`.
