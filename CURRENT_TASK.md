@@ -1,3 +1,7 @@
+## 2026-12-25 - High-fire formulas
+
+Replaced the article in public/materials.html with the dark Study catalogue. Compared all 10 entries to the supplied index and tested the five filters, empty results and combined filtering in Node. Local Chromium unavailable. Verify the published page and responsive layout.
+
 ## 2026-12-25 - The Study
 
 Updated public/theory.html and public/materials.html. Verified the Theory link, destination title and section label, unchanged links and image paths, and retained Materials article. Check both pages after deployment.

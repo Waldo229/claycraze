@@ -9,198 +9,63 @@
   <link rel="stylesheet" href="/css/styles.css?v=site-nav-1">
 
   <style>
-    /* ==========================================
-       MATERIALS — UNIFIED CONSOLE PRESENTATION
-       ========================================== */
-
-    .materials-page {
-      background:
-        linear-gradient(
-          180deg,
-          #100b07 0,
-          #17110c 100%
-        );
-    }
-
-    .materials-page .threshold-page {
-      width: 100%;
+    .study {
+      color-scheme: dark;
       max-width: 1180px;
-      padding: 1.9rem clamp(1rem, 2vw, 2rem) 4rem;
+      margin: auto;
+      padding: 2.5rem 1.5rem 4rem;
+      line-height: 1.5;
     }
-
-    /* Compact introduction */
-
-    .materials-page .threshold-intro {
-      width: 100%;
-      margin: 0 auto 1.1rem;
+    .study h1, .study h2 { font-weight: normal; line-height: 1.12; margin: 0; color: #f6e8cb }
+    .study h1 { font-size: clamp(2.25rem, 5vw, 3.8rem) }
+    .study h2 { font-size: clamp(1.65rem, 3vw, 2.1rem); margin: .45rem 0 }
+    .study .intro { margin: .8rem 0 1.6rem; font-size: 1.08rem }
+    #filters { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)) auto auto; align-items: end; gap: .8rem }
+    #filters label { color: var(--text); font-size: .96rem }
+    #filters :is(input,select,button) {
+      display: block; width: 100%; min-width: 0; height: 2.85rem;
+      margin-top: .25rem; padding: 0 .65rem; border-radius: .45rem;
+      border: 1px solid #736148; color: #f6e8cb; background: #191612; font: inherit; font-size: 1rem;
     }
-
-    .materials-page .threshold-copy {
-      max-width: 1100px;
+    #filters input::placeholder { color: #b8ad98 }
+    #filters button { cursor: pointer; color: #e8c47e; padding-inline: 1rem }
+    #filters button:last-child, #filters button:hover { color: var(--ink); background: #dbb671 }
+    #filters button:last-child:hover { background: #f2d39c }
+    .study :focus-visible { outline: 2px solid #ffd78b; outline-offset: 3px }
+    #count, .study details, #records p { color: var(--muted); font-size: .98rem }
+    #records { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem }
+    #records article {
+      background: linear-gradient(135deg,#12191b,#0a0f11);
+      border: 1px solid #3c3b34; border-radius: 1.1rem;
+      padding: clamp(1.15rem, 2.6vw, 2rem); overflow-wrap: anywhere;
     }
-
-    .materials-page .section-label {
-      margin-bottom: 0.8rem;
+    #records b { color: #dcba76; font-size: .81rem; text-transform: uppercase; letter-spacing: .1em }
+    #records table { width: 100%; border-collapse: collapse; margin: 1.1rem 0; font-size: 1.08rem }
+    #records th, #records td { text-align: left; padding: .32rem 0; border-bottom: 1px solid var(--line) }
+    #records th { color: #edcf96; font-weight: normal }
+    #records :is(th,td):last-child { text-align: right; font-variant-numeric: tabular-nums }
+    #records a { color: #e7bf73; text-decoration: underline; text-underline-offset: .25em }
+    .study details { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1rem }
+    .study summary { color: #e7bf73; cursor: pointer }
+    @media (max-width: 1020px) {
+      #filters { grid-template-columns: repeat(4,minmax(0,1fr)) }
+      #filters label:last-of-type { grid-column: span 2 }
     }
-
-    .materials-page h1 {
-      max-width: 1100px;
-      margin-top: 0;
-      margin-bottom: 0;
-
-      font-size: clamp(2rem, 4.3vw, 3.65rem);
-      line-height: 1.08;
-    }
-
-    /* Unified image-and-text console */
-
-    .materials-page .materials-layout {
-      width: 100%;
-      margin: 0 auto;
-
-      display: grid;
-      grid-template-columns:
-        minmax(0, 280px)
-        minmax(0, 1fr);
-      align-items: center;
-      gap: 0;
-
-      padding: 11px;
-      overflow: hidden;
-
-      border: 1px solid rgba(220, 207, 179, 0.22);
-      border-radius: 2rem;
-
-      background:
-        linear-gradient(
-          145deg,
-          rgba(18, 25, 28, 0.99),
-          rgba(9, 14, 17, 0.99)
-        );
-
-      box-shadow:
-        inset 0 0 0 1px rgba(220, 207, 179, 0.06),
-        0 1.4rem 4rem rgba(0, 0, 0, 0.25);
-    }
-
-    .materials-page .materials-feature-image {
-      display: block;
-      width: 100%;
-      max-width: 250px;
-      height: auto;
-      justify-self: center;
-
-      margin: 0;
-      border-radius: 1rem 0 0 1rem;
-
-      background: #eee7d9;
-    }
-
-    .materials-page .materials-copy {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-
-      padding: clamp(1.25rem, 2.5vw, 2.25rem);
-
-      border-left: 1px solid rgba(220, 207, 179, 0.16);
-    }
-
-    .materials-page .materials-copy h2 {
-      margin: 0 0 1rem;
-
-      font-size: clamp(1.65rem, 2.6vw, 2.4rem);
-      line-height: 1.08;
-      font-weight: 500;
-
-      color: #eee1c4;
-    }
-
-    .materials-page .materials-copy p {
-      max-width: 620px;
-      margin: 0 0 1.15rem;
-
-      font-size: 1rem;
-      line-height: 1.65;
-
-      color: rgba(238, 225, 196, 0.86);
-    }
-
-    .materials-page .materials-copy p:last-child {
-      margin-bottom: 0;
-    }
-
-    /* Tablet */
-
     @media (max-width: 760px) {
-      .materials-page .materials-layout {
-        grid-template-columns: 1fr;
-        padding: 8px;
-        border-radius: 1.4rem;
-      }
-
-      .materials-page .materials-feature-image {
-        border-radius: 0.9rem;
-      }
-
-      .materials-page .materials-copy {
-        padding: 1.8rem 1.5rem 2rem;
-
-        border-left: 0;
-        border-top: 1px solid rgba(220, 207, 179, 0.16);
-      }
+      .study { padding: 1.8rem 1rem }
+      #records { grid-template-columns: minmax(0,1fr) }
+      #filters { grid-template-columns: repeat(2,minmax(0,1fr)) }
+      #filters button { padding-inline: .3rem }
     }
-
-    @media (max-width: 760px) {
-      .materials-page .threshold-page {
-        padding:
-          1.6rem
-          0.8rem
-          2.75rem;
-      }
-
-      .materials-page h1 {
-        font-size: clamp(1.65rem, 5.5vw, 2.6rem);
-      }
-    }
-
-    /* Phone */
-
-    @media (max-width: 540px) {
-      .materials-page .threshold-page {
-        padding-inline: 0.65rem;
-      }
-
-      .materials-page .threshold-copy {
-        padding-inline: 0.35rem;
-      }
-
-      .materials-page .materials-layout {
-        padding: 7px;
-        border-radius: 1.25rem;
-      }
-
-      .materials-page .materials-feature-image {
-        max-width: 220px;
-      }
-
-      .materials-page .materials-copy {
-        padding: 1.35rem 1rem 1.5rem;
-      }
-
-      .materials-page .materials-copy h2 {
-        font-size: 1.8rem;
-      }
-
-      .materials-page .materials-copy p {
-        font-size: 0.96rem;
-        line-height: 1.58;
-      }
+    @media print {
+      .site-header, .site-footer, #filters, #count, .study details { display: none }
+      #records { display: block }
+      #records article { break-inside: avoid; margin-bottom: 1rem }
+      body.theory-page, .study, .study * { background: white !important; color: black !important; border-color: #bbb !important }
     }
   </style>
 </head>
-
-<body class="theory-page materials-page">
+<body class="theory-page">
 
   <header class="site-header">
     <div class="header-shell">
@@ -220,61 +85,20 @@
     </div>
   </header>
 
-  <main class="threshold-page">
-
-    <section class="threshold-intro">
-
-      <div class="threshold-copy">
-
-        <div class="section-label">
-          <span class="threshold-kicker">Theory / The Study</span>
-        </div>
-
-        <h1>The physical vocabulary of the studio.</h1>
-
-      </div>
-
-    </section>
-
-    <section
-      class="materials-layout"
-      aria-label="Materials"
-    >
-
-      <img
-        src="/images/curated/theory_imgs/materials_001s.jpg"
-        alt="Ceramic materials in the ClaycrazE studio"
-        class="materials-feature-image"
-      >
-
-      <div class="materials-copy">
-
-        <h2>Materials</h2>
-
-        <p>
-          Pottery begins with materials: clay bodies, glaze ingredients,
-          oxides, ash, stone, and the geological history carried inside them.
-        </p>
-
-        <p>
-          Different materials behave differently under heat. Some encourage
-          movement and gloss, while others produce quiet, dry, restrained
-          surfaces. Understanding these tendencies becomes part chemistry,
-          part observation, and part accumulated studio memory.
-        </p>
-
-        <p>
-          Much of my interest centers around historical materials, local
-          geology, atmospheric firing, and the subtle behavior that emerges
-          when materials interact slowly through time and heat.
-        </p>
-
-      </div>
-
-    </section>
-
+  <main class="study">
+    <div class="threshold-kicker">Theory / The Study</div>
+    <h1>High-fire formulas</h1>
+    <p class="intro">Dry parts by weight. Additions are listed separately per 100 base parts. No ClaycrazE test results recorded.</p>
+    <div id="filters" role="group" aria-label="Filter formulas"></div>
+    <p id="count" aria-live="polite"></p>
+    <noscript>Enable JavaScript to browse the formula collection.</noscript>
+    <section id="records" aria-label="High-fire formulas"></section>
+    <details><summary>Sources and reuse</summary><p>This independent index contains factual measurements and credits. Source pages, books, photos and commentary retain their own rights. No source publication is represented as public domain. Glazy references credit individual contributors. Data from Glazy.org (CC BY-NC-SA 4.0). Contributors retain copyright. Only individual formula facts are recorded here. Book citations are reported by the linked sources.</p>
+<p>Original interface code • MIT License • Copyright 2026 GENE Study contributors</p>
+<p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>
+<p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p>
+<p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p></details>
   </main>
-
   <footer class="site-footer">
     <div class="footer-shell">
       <small>&copy; 2026 Jim Alexander, ClaycrazE. All rights reserved.</small>
@@ -284,5 +108,41 @@
       </nav>
     </div>
   </footer>
+<script>
+const can='https://ceramicartsnetwork.org/ceramic-recipes/recipe/'
+const rows=[]
+function add(person,name,cone,atmosphere,base,extra,credit,url,type='Glaze'){
+rows.push({person,name,cone,atmosphere,base,extra,credit,url,type})}
+add('Bernard Leach','4–3–2–1 celadon base',[10],[],{'Potash feldspar':40,Silica:30,Whiting:20,Kaolin:10},{},'Greenwich House, Glaze Chemistry, p. 2. Attributed to Bernard Leach. Original ratio scaled to 100.','https://greenwichhouse.org/wp-content/uploads/2020/04/Glaze-Chemistry.pdf#page=2')
+add('Leach Pottery','Leach Ash',[10],['Reduction'],{'Washed hardwood ash':40,'Custer feldspar':40,'OM 4 ball clay':20},{Bentonite:2},'Forrest Gard, Pottery Making Illustrated, July/August 2016. Leach name only. Personal authorship unverified.',can+'Leach-Ash-Glaze-144796')
+add('Nigel Wood','Jun (Chun)',[9,12],['Reduction'],{'Potash feldspar':45,Silica:29,Whiting:11,Dolomite:6.5,Kaolin:5,'Bone ash':2,'Red iron oxide':1.5},{},'Derek Au, Glazy #2927, citing Chinese Glazes, p. 266, no. 9. Cone range from the online record.','https://glazy.org/recipes/2927/nigel-wood-jun-chun')
+add('Nigel Wood','Nigel Wood White Base',[8,14],['Oxidation','Reduction'],{'NY talc':3.41,Wollastonite:26.49,'Custer feldspar':26.31,'Kentucky Stone ball clay':43.79},{Zircopax:7.53},'Name only. Naysan McIlhargey credits Todd Piker’s Cornwall Bridge Pottery for the original.',can+'nigel-wood-white-base-glaze-2d748e4a-5bec-403e-8f6c-d0735c9a916f')
+add('Phil Rogers','Ash No. 2',[8,10],['Reduction'],{'Wood ash':47,'Potash feldspar':21,Silica:9,Kaolin:8,Whiting:8,Dolomite:7},{},'Dan Palmer, Glazy #348660, citing Ash Glazes, p. 136. Testing record.','https://glazy.org/recipes/348660/phil-rogers-ash-no-2')
+add('Phil Rogers','Nuka',[],[],{Feldspar:40,Silica:27,'Wood ash':33},{},'Sid Henderson, Glazy #411065, cites this ratio in discussion of Ash Glazes. The firing range for the volcanic ash variant is excluded.','https://glazy.org/recipes/411065/ashes-to-ashes')
+add('John Britt','John’s Red',[10],['Reduction'],{Talc:3.64,Whiting:13.64,'Zinc oxide':4.55,'Ferro frit 3134':9.09,'Custer feldspar':48.18,'EPK kaolin':5.45,Silica:15.45},{'Copper carbonate':0.8,'Tin oxide':1.2},'John Britt, Ceramics Monthly, October 2010.',can+'Johns-Red-170078')
+add('John Britt','White Salt',[10,11],['Reduction','Oxidation'],{Dolomite:23.6,'Nepheline syenite':71.6,'OM 4 ball clay':4.8},{Zircopax:18.8,Rutile:1.1,Bentonite:4},'Caleb Zouhary, Ceramics Monthly, November 2018, citing Britt’s Complete Guide to High-Fire Glazes.',can+'White-Salt-201736')
+add('John Britt','Shaner Shino Slip',[10],['Reduction'],{'Nepheline syenite':36,Spodumene:12.2,'F-4 feldspar':8.6,'EPK china clay':28,'OM 4 ball clay':12,Pyrotrol:10},{},'John Britt Pottery, recipe collection. Shaner attribution. Base totals 106.8 as listed. See source for separate surface treatment.','https://johnbrittpottery.com/pages/recipes','Slip')
+add('Ben Owen III','Natural ash deposition',[],[],{},{},'Ben Owen Pottery, Altered Bottle. Ash from hardwood and pine settles on the ware during wood firing. No measured batch verified.','https://store.benowenpottery.com/products/altered-bottle-in-natural-ash-glaze-13-75h-ben-owen-iii','Process')
+const nav=document.querySelector('#filters'),main=document.querySelector('#records')
+function field(title,list){
+let label=document.createElement('label');label.textContent=title;nav.append(label)
+let el=document.createElement(list?'select':'input');label.append(el)
+if(list){el.add(new Option('All',''));for(let x of new Set(list))el.add(new Option(x,x))}
+else el.placeholder='e.g. feldspar'
+el.oninput=render;return el}
+const p=field('Association',rows.map(r=>r.person)),t=field('Type',['Glaze','Slip','Process']),c=field('Cone',[8,9,10,11,12,13,14]),a=field('Atmosphere',['Reduction','Oxidation']),m=field('Ingredient')
+function btn(title,fn){let b=document.createElement('button');b.textContent=title;b.onclick=fn;nav.append(b)}
+btn('Reset',()=>{for(let el of [p,t,c,a,m])el.value='';render()})
+function table(obj,caption){
+if(!Object.keys(obj).length)return ''
+return '<table><tr><th>'+caption+'</th><th>Parts</th></tr>'+Object.entries(obj).map(([k,v])=>'<tr><td>'+k+'</td><td>'+v+'</td></tr>').join('')+'</table>'}
+function render(){
+let selected=rows.filter(r=>(!p.value||p.value===r.person)&&(!t.value||t.value===r.type)&&(!c.value||(+c.value>=r.cone[0]&&+c.value<=r.cone.at(-1)))&&(!a.value||r.atmosphere.includes(a.value))&&(!m.value.trim()||Object.keys({...r.base,...r.extra}).some(k=>k.toLowerCase().includes(m.value.trim().toLowerCase()))))
+document.querySelector('#count').textContent=selected.length+' of '+rows.length+' records • Filters exclude records with unknown values in the selected fields.'
+main.innerHTML=selected.map(r=>'<article><b>'+r.person+' &nbsp; / &nbsp; '+r.type+'</b><h2>'+r.name+'</h2>'+(r.cone.length?'Cone '+r.cone.join('–'):'Cone unverified')+' · '+(r.atmosphere.join(' or ')||'Atmosphere unverified')+table(r.base,'Base')+table(r.extra,'Additions')+'<p>'+r.credit+'</p><a target="_blank" rel="noopener noreferrer" href="'+r.url+'">View source ↗</a></article>').join('')||'No documented match. Try removing one filter.'
+}
+btn('Save JSON',()=>{let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));link.download='GENE-formulas.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)})
+render()
+</script>
 </body>
 </html>

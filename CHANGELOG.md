@@ -1,3 +1,7 @@
+## 2026-12-25 - High-fire formulas
+
+The Study opens directly to the high-fire collection with filters, sources and JSON export. The existing URL remains in place.
+
 ## 2026-12-25 - The Study
 
 Renamed the Theory directory entry to The Study and aligned its page title and section label. Existing Materials links still work.
