@@ -1,3 +1,7 @@
+## 2026-12-25 - The Study
+
+Updated public/theory.html and public/materials.html. Verified the Theory link, destination title and section label, unchanged links and image paths, and retained Materials article. Check both pages after deployment.
+
 ## 2026-12-15 - Separate planning, GO and ignition
 
 Changed public/mission-control/index.php. Save Plan & Start Countdown saves only the firing plan in browser storage for the cleared operator and current mission revision. Run Preflight remains the publication step. Declare GO sends GO. Confirm Ignition remains separate.

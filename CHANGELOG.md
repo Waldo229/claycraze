@@ -1,3 +1,7 @@
+## 2026-12-25 - The Study
+
+Renamed the Theory directory entry to The Study and aligned its page title and section label. Existing Materials links still work.
+
 ## 2026-12-15 - Separate planning, GO and ignition
 
 Mission Control now saves a local countdown before preflight. Declare GO replaces Launch. The clock waits at zero for an operator decision.
