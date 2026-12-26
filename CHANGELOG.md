@@ -1,3 +1,7 @@
+## 2026-12-25 - Triangle Potters’ Guild
+
+The Study now links the 1988 Guild collection and Sankey side by side. The Guild page has 102 entries with independent filters and source links.
+
 ## 2026-12-25 - Sankey Glaze Database
 
 The Study now shows 554 glazes with combined filters, recipe printing, source notes and links to original test reports.

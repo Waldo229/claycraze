@@ -1,3 +1,7 @@
+## 2026-12-25 - Two Study collections
+
+Added reciprocal collection links in public/materials.html and public/triangle-potters-guild.html. Preserved Sankey as the default. Verified both link targets, active states, 554 and 102 records, all detail views, reset, 29 Guild dolomite matches and four Sankey matches in local checks. Verify the live switch after deployment.
+
 ## 2026-12-25 - Sankey Glaze Database
 
 Replaced the ten formulas in public/materials.html with 554 searchable glazes. Preserved site navigation and The Study URL. Node checks passed for all recipe views, the four-result iron/calcium/cone 10/matte search, Shaner Gold, empty results, guide and reset. Local Chromium unavailable. Verify the deployed desktop and mobile layouts.

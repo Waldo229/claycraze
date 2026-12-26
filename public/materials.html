@@ -25,6 +25,13 @@ aside{background:#1b1814;min-width:0}#list,article{height:clamp(445px,61vh,900px
 .study button {white-space:normal;overflow-wrap:anywhere}
 .study a {text-decoration:underline}
 @media(max-width:650px){.study-heading{gap:6px}.study-heading button{font-size:14px;padding:8px}.study-heading small{letter-spacing:.08em}}
+
+.collections{display:flex;gap:6px;margin:14px 0 22px;flex-wrap:wrap}
+.study .collections a{border:1px solid #665641;border-radius:6px;padding:9px 16px;color:#f8ecd6;text-decoration:none;font-size:15px}
+.study .collections a:hover{border-color:#e6b477}
+.study .collections a[aria-current]{background:#254038;border-color:#d7a567;color:#fff2da}
+@media(max-width:520px){.collections{display:grid;grid-template-columns:1fr 1fr}.study .collections a{font-size:14px;padding:9px;text-align:center;align-content:center}}
+@media print{.collections{display:none}}
 </style>
 </head>
 <body class="theory-page">
@@ -49,6 +56,7 @@ aside{background:#1b1814;min-width:0}#list,article{height:clamp(445px,61vh,900px
 
   <div class="study">
 <div class="study-heading"><small>Theory &nbsp; / &nbsp; The Study</small><button id=help>Source &amp; guide</button></div>
+<nav class="collections" aria-label="Study collections"><a href="/materials.html" aria-current="page">Sankey Glaze Database</a><a href="/triangle-potters-guild.html">Triangle Potters’ Guild</a></nav>
 <h1>Sankey Glaze Database</h1>
 <form id=filters><label>Search the collection<input type=search id=q placeholder="Glaze, potter or keyword"></label><label>Ingredient<input type=search id=material placeholder="e.g. feldspar"></label><label>Cone<select id=cone><option value="">All cones</option></select></label><label>Atmosphere<select id=atm><option value="">All</option><option>Oxidation</option><option>Reduction</option></select></label><label>Surface<select id=finish><option value="">All</option></select></label><button type=button id=reset>Reset</button></form>
 <div id=status role=status></div><main><aside><div id=list aria-label="Matching glazes" role="group"></div></aside><article id=entry aria-label="Selected glaze"></article></main>
