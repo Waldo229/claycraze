@@ -56,6 +56,20 @@
     }
   .library-nav{display:flex;flex-wrap:wrap;gap:14px 26px;margin:14px 0 22px;align-items:flex-start}.library-group{display:grid;gap:6px;min-width:0}.library-group small{color:#e6b477;font:12px/1.5 monospace;letter-spacing:.1em;text-transform:uppercase}.library-links{display:flex;gap:6px;flex-wrap:wrap}.study .library-links a{border:1px solid #665641;border-radius:6px;padding:9px 16px;color:#f8ecd6;text-decoration:none;font:15px/1.5 system-ui}.study .library-links a:hover{border-color:#e6b477}.study .library-links a[aria-current]{background:#254038;border-color:#d7a567}.library-note{margin:0 0 20px}@media(max-width:520px){.library-nav{display:grid;grid-template-columns:1fr}.library-links{display:flex}.study .library-links a{text-align:left}}@media print{.library-nav,.library-note{display:none}}
 #records .firing{color:#f6e8cb;margin:.4rem 0}#records .credit{font-size:.88rem}#records.single{grid-template-columns:minmax(0,1fr);max-width:780px}.studio-note{margin:1rem 0 1.5rem;color:var(--muted)}.print-recipe{background:transparent;color:#e7bf73;border:1px solid #736148;border-radius:.45rem;padding:.5rem 1rem;cursor:pointer;margin:0 0 1rem}@media print{.print-recipe{display:none}}
+/* Studio filters use the same controls as the historical catalogues. */
+    #filters{grid-template-columns:1.65fr 1.45fr .7fr 1.1fr .9fr auto;gap:12px;margin:24px 0 12px;font:16px/1.5 system-ui;align-items:end}
+    #filters label{min-width:0;color:#ccbfad;font-size:14px}
+    #filters :is(input,select,button){box-sizing:border-box;display:block;width:100%;height:46px;min-width:0;margin-top:6px;padding:10px 13px;background:#211d18;color:#fff4df;border:1px solid #50463a;border-radius:6px;font:inherit;font-size:16px}
+    #filters input::placeholder{color:#b8ad98}
+    #filters input{cursor:text}
+    #filters :is(select,button){cursor:pointer}
+    #filters #reset{background:#e6b477;color:#19100a}
+    #filters #reset:hover{background:#f2d39c}
+    #count{font:15px/1.5 system-ui;color:#dbc39b;margin:10px 0 18px}
+    #filters[hidden],#count[hidden],#records article[hidden]{display:none!important}
+    @media(max-width:1020px){#filters{grid-template-columns:repeat(3,minmax(0,1fr))}#filters label:last-of-type{grid-column:auto}}
+    @media(max-width:650px){#filters{grid-template-columns:repeat(2,minmax(0,1fr))}#filters #reset{align-self:end}}
+    @media print{#filters,#count{display:none!important}}
 </style></head>
 <body class="theory-page"><header class="site-header">
     <div class="header-shell">
@@ -78,7 +92,16 @@
   <div class="library-group"><small>Historical collections</small><div class="library-links"><a href="/materials.html">Sankey Glaze Database</a><a href="/triangle-potters-guild.html">Triangle Potters’ Guild</a></div></div>
   <div class="library-group"><small>Technical references</small><div class="library-links"><a href="https://digitalfire.com/">Digitalfire · Tony Hansen <span aria-hidden="true">↗</span></a></div></div>
   <div class="library-group"><small>Studio record</small><div class="library-links"><a href="/studio-glazes.html" aria-current="page">Studio Glazes</a></div></div>
-</nav><h1>Studio Glazes</h1><p class="studio-note">Formulas currently in use at ClaycrazE, recorded from studio notes. Dry ingredients by weight; additions separate. Studio use does not establish suitability for food contact or other clay bodies.</p><section id="records" aria-label="Studio formulas"><article id="leach-clear"><b>ClaycrazE / Glaze</b><h2>Leach Clear</h2><p class="firing">Cone 10 · Atmosphere not recorded</p><table><thead><tr><th scope="col">Base</th><th scope="col">Parts</th></tr></thead><tbody><tr><td>Potash feldspar</td><td>40</td></tr><tr><td>Silica</td><td>30</td></tr><tr><td>Whiting</td><td>20</td></tr><tr><td>Kaolin</td><td>10</td></tr><tr><th scope="row">Total</th><td>100</td></tr></tbody></table><p>Traditional 4–3–2–1 base, attributed to Bernard Leach.</p><p class="credit">ClaycrazE studio use; traditional formula as indexed in the original Materials cards. <a href="https://greenwichhouse.org/wp-content/uploads/2020/04/Glaze-Chemistry.pdf#page=2">Reference</a></p><a href="/studio-glaze-leach-clear.html">Open recipe ↗</a></article>
+</nav><h1>Studio Glazes</h1><p class="studio-note">Formulas currently in use at ClaycrazE, recorded from studio notes. Dry ingredients by weight; additions separate. Studio use does not establish suitability for food contact or other clay bodies.</p><form id="filters" aria-label="Filter studio recipes" hidden>
+  <label>Search recipes<input type="search" id="q" placeholder="Name or keyword"></label>
+  <label>Ingredient<input type="search" id="material" placeholder="e.g. dolomite"></label>
+  <label>Cone<select id="cone"><option value="">All</option></select></label>
+  <label>Firing<select id="firing"><option value="">All</option></select></label>
+  <label>Type<select id="kind"><option value="">All</option></select></label>
+  <button type="reset" id="reset">Reset</button>
+</form>
+<p id="count" role="status" hidden></p>
+<section id="records" aria-label="Studio formulas"><article id="leach-clear"><b>ClaycrazE / Glaze</b><h2>Leach Clear</h2><p class="firing">Cone 10 · Atmosphere not recorded</p><table><thead><tr><th scope="col">Base</th><th scope="col">Parts</th></tr></thead><tbody><tr><td>Potash feldspar</td><td>40</td></tr><tr><td>Silica</td><td>30</td></tr><tr><td>Whiting</td><td>20</td></tr><tr><td>Kaolin</td><td>10</td></tr><tr><th scope="row">Total</th><td>100</td></tr></tbody></table><p>Traditional 4–3–2–1 base, attributed to Bernard Leach.</p><p class="credit">ClaycrazE studio use; traditional formula as indexed in the original Materials cards. <a href="https://greenwichhouse.org/wp-content/uploads/2020/04/Glaze-Chemistry.pdf#page=2">Reference</a></p><a href="/studio-glaze-leach-clear.html">Open recipe ↗</a></article>
 <article id="silky-satin-matte"><b>ClaycrazE / Glaze</b><h2>Silky Satin Matte</h2><p class="firing">Cone 10 · Reduction</p><table><thead><tr><th scope="col">Base</th><th scope="col">Parts</th></tr></thead><tbody><tr><td>SnowCal (calcium carbonate)</td><td>40</td></tr><tr><td>Custer Feldspar / Minspar</td><td>20</td></tr><tr><td>Silica 325</td><td>15</td></tr><tr><td>OM-4 Ball Clay</td><td>10</td></tr><tr><td>Dolomite</td><td>10</td></tr><tr><td>Bone Ash</td><td>5</td></tr><tr><th scope="row">Total</th><td>100</td></tr></tbody></table><table><thead><tr><th scope="col">Additions</th><th scope="col">Per 100 base parts</th></tr></thead><tbody><tr><td>Bentonite</td><td>1%</td></tr><tr><td>Rutile</td><td>0.33%</td></tr></tbody></table><p>Calcium satin/matte. Studio sheet records 24 g rutile for a 7,200 g dry base batch; rounded to 0.33% here.</p><p class="credit">ClaycrazE studio binder, Silky Bucket #1.</p><a href="/studio-glaze-silky-satin-matte.html">Open recipe ↗</a></article>
 <article id="gene-nuka"><b>ClaycrazE / Glaze</b><h2>GENE Nuka</h2><p class="firing">Cone 10 · Oxidation</p><table><thead><tr><th scope="col">Base</th><th scope="col">Parts</th></tr></thead><tbody><tr><td>Fake Ash Blend V2</td><td>38</td></tr><tr><td>Custer Feldspar</td><td>18</td></tr><tr><td>Cornwall Stone</td><td>12</td></tr><tr><td>Silica (quartz)</td><td>14</td></tr><tr><td>Kaolin (OM-4 preferred, as recorded)</td><td>10</td></tr><tr><td>Bone Ash</td><td>5</td></tr><tr><td>Dolomite</td><td>3</td></tr><tr><th scope="row">Total</th><td>100</td></tr></tbody></table><table><thead><tr><th scope="col">Fake Ash Blend V2</th><th scope="col">Parts</th></tr></thead><tbody><tr><td>Whiting</td><td>50</td></tr><tr><td>Cornwall Stone</td><td>25</td></tr><tr><td>Bone Ash</td><td>10</td></tr><tr><td>Silica (quartz)</td><td>15</td></tr><tr><th scope="row">Total</th><td>100</td></tr></tbody></table><p>For bonsai and outdoor ceramics. Apply thinly; avoid heavy interior pooling. The binder lists ‘Kaolin (OM4 preferred)’; OM-4 is a ball clay, not kaolin. Confirm clay identity before reproducing.</p><p class="credit">ClaycrazE studio binder, GENE Nuka Master Glaze.</p><a href="/studio-glaze-gene-nuka.html">Open recipe ↗</a></article>
 <article id="cornwall-satin-green"><b>ClaycrazE / Glaze</b><h2>Cornwall Satin Green</h2><p class="firing">Cone 10 · Oxidation</p><table><thead><tr><th scope="col">Base</th><th scope="col">Parts</th></tr></thead><tbody><tr><td>Cornwall Stone</td><td>46</td></tr><tr><td>Whiting</td><td>34</td></tr><tr><td>EPK</td><td>20</td></tr><tr><th scope="row">Total</th><td>100</td></tr></tbody></table><table><thead><tr><th scope="col">Additions</th><th scope="col">Per 100 base parts</th></tr></thead><tbody><tr><td>Copper Carbonate</td><td>4%</td></tr><tr><td>Tin Oxide</td><td>4%</td></tr></tbody></table><p>Current studio firing: cone 10 oxidation. The source sheet describes cone 9 reduction; its original and new Cornwall Stone formulas are identical by weight.</p><p class="credit">Studio reference sheet comparing original and new Cornwall Stone; source pottery and photographs credited to Jim Fineman.</p><a href="/studio-glaze-cornwall-satin-green.html">Open recipe ↗</a></article>
@@ -90,4 +113,49 @@
         <a href="/use-copyright.html">Use &amp; Copyright</a>
       </nav>
     </div>
-  </footer></body></html>
+  </footer><script>
+(() => {
+  'use strict';
+  const form = document.getElementById('filters');
+  const count = document.getElementById('count');
+  const fields = ['q','material','cone','firing','kind'].map(id => document.getElementById(id));
+  const [q, material, cone, firing, kind] = fields;
+  const normalize = text => text.normalize('NFKC').toLowerCase().trim();
+  const cards = Array.from(document.querySelectorAll('#records article')).map(card => {
+    const firingText = card.querySelector('.firing').textContent;
+    const [coneText, atmosphere] = firingText.split(' · ');
+    return {
+      card, text: normalize(card.textContent),
+      ingredients: Array.from(card.querySelectorAll('tbody tr td:first-child')).map(cell => normalize(cell.textContent)).join(' '),
+      cone: coneText.replace(/^Cone\s+/i,''),
+      firing: atmosphere === 'Atmosphere not recorded' ? 'Not recorded' : atmosphere,
+      kind: card.querySelector('b').textContent.split(' / ').pop().trim()
+    };
+  });
+  for (const [field,key] of [[cone,'cone'],[firing,'firing'],[kind,'kind']]) {
+    for (const value of new Set(cards.map(row => row[key]))) {
+      field.add(new Option(value,value));
+    }
+  }
+  function render() {
+    let visible = 0;
+    for (const row of cards) {
+      const matches = (!q.value.trim() || row.text.includes(normalize(q.value))) &&
+        (!material.value.trim() || row.ingredients.includes(normalize(material.value))) &&
+        (!cone.value || row.cone === cone.value) &&
+        (!firing.value || row.firing === firing.value) &&
+        (!kind.value || row.kind === kind.value);
+      row.card.hidden = !matches;
+      if (matches) visible++;
+    }
+    count.textContent = visible + ' of ' + cards.length + ' studio recipes' + (visible ? '' : ' · No matching recipes');
+  }
+  form.addEventListener('input',render);
+  form.addEventListener('change',render);
+  form.addEventListener('submit',event => event.preventDefault());
+  form.addEventListener('reset',event => {event.preventDefault(); for (const field of fields) field.value = ''; render();});
+  form.hidden = false;
+  count.hidden = false;
+  render();
+})();
+</script></body></html>

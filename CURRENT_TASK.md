@@ -1,3 +1,7 @@
+## 2026-12-26 - Studio Glazes filter bar
+
+Jim approved publication. Added name/keyword, ingredient, cone, firing, type, reset and live result count to public/studio-glazes.html, using the Triangle catalogue styling. Verified combined filters, unknown firing, no results, reset and dynamic option generation in Node; all five original cards byte-for-byte unchanged. Live verification pending deployment.
+
 ## 2026-12-26 - The Library and Studio Glazes
 
 Jim approved publication. Renamed the Theory link and both catalogue headers, grouped historical collections, linked the public Digitalfire reference, and added the five approved cone-10 studio cards with individual printable pages. Preserved the original database scripts byte-for-byte. Validated all formula totals, card count, and new links; kept Nuka-Type Bonsai unpublished. Studio photographs and notes govern the recorded recipes; GENE Nuka's clay identity is flagged. Browser and SiteGround verification pending deployment.

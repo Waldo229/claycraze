@@ -1,3 +1,7 @@
+## 2026-12-26 - Studio Glazes filters
+
+Added a responsive, combined filter bar matching the historical collections while retaining the five studio recipe cards and individual pages.
+
 ## 2026-12-26 - The Library and Studio Glazes
 
 The Library distinguishes historical collections, Digitalfire technical reference, and the five cone-10 studio formulas: Leach Clear, Silky Satin Matte, GENE Nuka, Cornwall Satin Green, and Optical Structural Slip. Original search tools and URLs preserved; Nuka-Type Bonsai held back.
