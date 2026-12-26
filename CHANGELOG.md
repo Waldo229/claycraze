@@ -1,3 +1,7 @@
+## 2026-12-25 - Sankey Glaze Database
+
+The Study now shows 554 glazes with combined filters, recipe printing, source notes and links to original test reports.
+
 ## 2026-12-25 - High-fire formulas
 
 The Study opens directly to the high-fire collection with filters, sources and JSON export. The existing URL remains in place.

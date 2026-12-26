@@ -1,3 +1,7 @@
+## 2026-12-25 - Sankey Glaze Database
+
+Replaced the ten formulas in public/materials.html with 554 searchable glazes. Preserved site navigation and The Study URL. Node checks passed for all recipe views, the four-result iron/calcium/cone 10/matte search, Shaner Gold, empty results, guide and reset. Local Chromium unavailable. Verify the deployed desktop and mobile layouts.
+
 ## 2026-12-25 - High-fire formulas
 
 Replaced the article in public/materials.html with the dark Study catalogue. Compared all 10 entries to the supplied index and tested the five filters, empty results and combined filtering in Node. Local Chromium unavailable. Verify the published page and responsive layout.
