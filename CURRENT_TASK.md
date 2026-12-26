@@ -1,3 +1,7 @@
+## 2026-12-26 - The Library and Studio Glazes
+
+Jim approved publication. Renamed the Theory link and both catalogue headers, grouped historical collections, linked the public Digitalfire reference, and added the five approved cone-10 studio cards with individual printable pages. Preserved the original database scripts byte-for-byte. Validated all formula totals, card count, and new links; kept Nuka-Type Bonsai unpublished. Studio photographs and notes govern the recorded recipes; GENE Nuka's clay identity is flagged. Browser and SiteGround verification pending deployment.
+
 ## 2026-12-25 - Two Study collections
 
 Added reciprocal collection links in public/materials.html and public/triangle-potters-guild.html. Preserved Sankey as the default. Verified both link targets, active states, 554 and 102 records, all detail views, reset, 29 Guild dolomite matches and four Sankey matches in local checks. Verify the live switch after deployment.

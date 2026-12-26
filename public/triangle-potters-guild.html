@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Triangle Potters’ Guild | The Study | ClaycrazE</title>
+  <title>Triangle Potters’ Guild | The Library | ClaycrazE</title>
 
   <link rel="stylesheet" href="/css/styles.css?v=site-nav-1">
 
@@ -36,6 +36,7 @@ main{grid-template-columns:34% minmax(0,1fr)}td:not(:first-child),th:not(:first-
 .study .collections a[aria-current]{background:#254038;border-color:#d7a567;color:#fff2da}
 @media(max-width:520px){.collections{display:grid;grid-template-columns:1fr 1fr}.study .collections a{font-size:14px;padding:9px;text-align:center;align-content:center}}
 @media print{.collections{display:none}}
+.library-nav{display:flex;flex-wrap:wrap;gap:14px 26px;margin:14px 0 22px;align-items:flex-start}.library-group{display:grid;gap:6px;min-width:0}.library-group small{color:#e6b477;font:12px/1.5 monospace;letter-spacing:.1em;text-transform:uppercase}.library-links{display:flex;gap:6px;flex-wrap:wrap}.study .library-links a{border:1px solid #665641;border-radius:6px;padding:9px 16px;color:#f8ecd6;text-decoration:none;font:15px/1.5 system-ui}.study .library-links a:hover{border-color:#e6b477}.study .library-links a[aria-current]{background:#254038;border-color:#d7a567}.library-note{margin:0 0 20px}@media(max-width:520px){.library-nav{display:grid;grid-template-columns:1fr}.library-links{display:flex}.study .library-links a{text-align:left}}@media print{.library-nav,.library-note{display:none}}
 </style>
 </head>
 <body class="theory-page">
@@ -59,8 +60,13 @@ main{grid-template-columns:34% minmax(0,1fr)}td:not(:first-child),th:not(:first-
   </header>
 
   <div class="study">
-<div class="study-heading"><small>Theory &nbsp; / &nbsp; The Study</small><button id=help>Source &amp; guide</button></div>
-<nav class="collections" aria-label="Study collections"><a href="/materials.html">Sankey Glaze Database</a><a href="/triangle-potters-guild.html" aria-current="page">Triangle Potters’ Guild</a></nav>
+<div class="study-heading"><small>Theory &nbsp; / &nbsp; The Library</small><button id=help>Source &amp; guide</button></div>
+<nav class="collections library-nav" aria-label="Library resources">
+  <div class="library-group"><small>Historical collections</small><div class="library-links"><a href="/materials.html">Sankey Glaze Database</a><a href="/triangle-potters-guild.html" aria-current="page">Triangle Potters’ Guild</a></div></div>
+  <div class="library-group"><small>Technical references</small><div class="library-links"><a href="https://digitalfire.com/">Digitalfire · Tony Hansen <span aria-hidden="true">↗</span></a></div></div>
+  <div class="library-group"><small>Studio record</small><div class="library-links"><a href="/studio-glazes.html">Studio Glazes</a></div></div>
+</nav>
+<p class="library-note">Historical formulas are preserved for study; inclusion is not validation for current materials or food-contact use.</p>
 <h1>Triangle Potters’ Guild</h1>
 <div id=intro>November 1988 &nbsp; · &nbsp; 95 glazes, 3 slip entries, 2 clay bodies and 2 studio formulas</div>
 <form id=filters>

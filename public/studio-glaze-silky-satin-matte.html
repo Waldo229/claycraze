@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Silky Satin Matte | Studio Glazes | The Library | ClaycrazE</title><link rel="stylesheet" href="/css/styles.css?v=site-nav-1"><style>
+    .study {
+      color-scheme: dark;
+      max-width: 1180px;
+      margin: auto;
+      padding: 2.5rem 1.5rem 4rem;
+      line-height: 1.5;
+    }
+    .study h1, .study h2 { font-weight: normal; line-height: 1.12; margin: 0; color: #f6e8cb }
+    .study h1 { font-size: clamp(2.25rem, 5vw, 3.8rem) }
+    .study h2 { font-size: clamp(1.65rem, 3vw, 2.1rem); margin: .45rem 0 }
+    .study .intro { margin: .8rem 0 1.6rem; font-size: 1.08rem }
+    #filters { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)) auto auto; align-items: end; gap: .8rem }
+    #filters label { color: var(--text); font-size: .96rem }
+    #filters :is(input,select,button) {
+      display: block; width: 100%; min-width: 0; height: 2.85rem;
+      margin-top: .25rem; padding: 0 .65rem; border-radius: .45rem;
+      border: 1px solid #736148; color: #f6e8cb; background: #191612; font: inherit; font-size: 1rem;
+    }
+    #filters input::placeholder { color: #b8ad98 }
+    #filters button { cursor: pointer; color: #e8c47e; padding-inline: 1rem }
+    #filters button:last-child, #filters button:hover { color: var(--ink); background: #dbb671 }
+    #filters button:last-child:hover { background: #f2d39c }
+    .study :focus-visible { outline: 2px solid #ffd78b; outline-offset: 3px }
+    #count, .study details, #records p { color: var(--muted); font-size: .98rem }
+    #records { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem }
+    #records article {
+      background: linear-gradient(135deg,#12191b,#0a0f11);
+      border: 1px solid #3c3b34; border-radius: 1.1rem;
+      padding: clamp(1.15rem, 2.6vw, 2rem); overflow-wrap: anywhere;
+    }
+    #records b { color: #dcba76; font-size: .81rem; text-transform: uppercase; letter-spacing: .1em }
+    #records table { width: 100%; border-collapse: collapse; margin: 1.1rem 0; font-size: 1.08rem }
+    #records th, #records td { text-align: left; padding: .32rem 0; border-bottom: 1px solid var(--line) }
+    #records th { color: #edcf96; font-weight: normal }
+    #records :is(th,td):last-child { text-align: right; font-variant-numeric: tabular-nums }
+    #records a { color: #e7bf73; text-decoration: underline; text-underline-offset: .25em }
+    .study details { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1rem }
+    .study summary { color: #e7bf73; cursor: pointer }
+    @media (max-width: 1020px) {
+      #filters { grid-template-columns: repeat(4,minmax(0,1fr)) }
+      #filters label:last-of-type { grid-column: span 2 }
+    }
+    @media (max-width: 760px) {
+      .study { padding: 1.8rem 1rem }
+      #records { grid-template-columns: minmax(0,1fr) }
+      #filters { grid-template-columns: repeat(2,minmax(0,1fr)) }
+      #filters button { padding-inline: .3rem }
+    }
+    @media print {
+      .site-header, .site-footer, #filters, #count, .study details { display: none }
+      #records { display: block }
+      #records article { break-inside: avoid; margin-bottom: 1rem }
+      body.theory-page, .study, .study * { background: white !important; color: black !important; border-color: #bbb !important }
+    }
+  .library-nav{display:flex;flex-wrap:wrap;gap:14px 26px;margin:14px 0 22px;align-items:flex-start}.library-group{display:grid;gap:6px;min-width:0}.library-group small{color:#e6b477;font:12px/1.5 monospace;letter-spacing:.1em;text-transform:uppercase}.library-links{display:flex;gap:6px;flex-wrap:wrap}.study .library-links a{border:1px solid #665641;border-radius:6px;padding:9px 16px;color:#f8ecd6;text-decoration:none;font:15px/1.5 system-ui}.study .library-links a:hover{border-color:#e6b477}.study .library-links a[aria-current]{background:#254038;border-color:#d7a567}.library-note{margin:0 0 20px}@media(max-width:520px){.library-nav{display:grid;grid-template-columns:1fr}.library-links{display:flex}.study .library-links a{text-align:left}}@media print{.library-nav,.library-note{display:none}}
+#records .firing{color:#f6e8cb;margin:.4rem 0}#records .credit{font-size:.88rem}#records.single{grid-template-columns:minmax(0,1fr);max-width:780px}.studio-note{margin:1rem 0 1.5rem;color:var(--muted)}.print-recipe{background:transparent;color:#e7bf73;border:1px solid #736148;border-radius:.45rem;padding:.5rem 1rem;cursor:pointer;margin:0 0 1rem}@media print{.print-recipe{display:none}}
+</style></head>
+<body class="theory-page"><header class="site-header">
+    <div class="header-shell">
+
+      <a class="site-brand" href="/index.html">
+        <span class="site-title">ClaycrazE</span>
+        <span class="site-tag">The Pottery of Jim Alexander</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/index.html">Home</a>
+        <a class="active" aria-current="location" href="/theory.html">Theory</a>
+        <a href="/gene-project.html">GENE</a>
+        <a href="/practice.html">Practice</a>
+      </nav>
+
+    </div>
+  </header>
+<main class="study"><div class="threshold-kicker">Theory / The Library</div><nav class="collections library-nav" aria-label="Library resources">
+  <div class="library-group"><small>Historical collections</small><div class="library-links"><a href="/materials.html">Sankey Glaze Database</a><a href="/triangle-potters-guild.html">Triangle Potters’ Guild</a></div></div>
+  <div class="library-group"><small>Technical references</small><div class="library-links"><a href="https://digitalfire.com/">Digitalfire · Tony Hansen <span aria-hidden="true">↗</span></a></div></div>
+  <div class="library-group"><small>Studio record</small><div class="library-links"><a href="/studio-glazes.html">Studio Glazes</a></div></div>
+</nav><h1>Silky Satin Matte</h1><p><a href="/studio-glazes.html">Studio Glazes</a></p><button type="button" class="print-recipe" onclick="window.print()">Print recipe</button><section id="records" class="single" aria-label="Recipe"><article id="silky-satin-matte"><b>ClaycrazE / Glaze</b><h2>Silky Satin Matte</h2><p class="firing">Cone 10 · Reduction</p><table><thead><tr><th scope="col">Base</th><th scope="col">Parts</th></tr></thead><tbody><tr><td>SnowCal (calcium carbonate)</td><td>40</td></tr><tr><td>Custer Feldspar / Minspar</td><td>20</td></tr><tr><td>Silica 325</td><td>15</td></tr><tr><td>OM-4 Ball Clay</td><td>10</td></tr><tr><td>Dolomite</td><td>10</td></tr><tr><td>Bone Ash</td><td>5</td></tr><tr><th scope="row">Total</th><td>100</td></tr></tbody></table><table><thead><tr><th scope="col">Additions</th><th scope="col">Per 100 base parts</th></tr></thead><tbody><tr><td>Bentonite</td><td>1%</td></tr><tr><td>Rutile</td><td>0.33%</td></tr></tbody></table><p>Calcium satin/matte. Studio sheet records 24 g rutile for a 7,200 g dry base batch; rounded to 0.33% here.</p><p class="credit">ClaycrazE studio binder, Silky Bucket #1.</p><a href="/studio-glazes.html">Back to Studio Glazes</a></article></section></main><footer class="site-footer">
+    <div class="footer-shell">
+      <small>&copy; 2026 Jim Alexander, ClaycrazE. All rights reserved.</small>
+      <nav class="footer-links" aria-label="Legal">
+        <a href="/privacy.html">Privacy</a>
+        <a href="/use-copyright.html">Use &amp; Copyright</a>
+      </nav>
+    </div>
+  </footer></body></html>

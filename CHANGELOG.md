@@ -1,3 +1,7 @@
+## 2026-12-26 - The Library and Studio Glazes
+
+The Library distinguishes historical collections, Digitalfire technical reference, and the five cone-10 studio formulas: Leach Clear, Silky Satin Matte, GENE Nuka, Cornwall Satin Green, and Optical Structural Slip. Original search tools and URLs preserved; Nuka-Type Bonsai held back.
+
 ## 2026-12-25 - Triangle Potters’ Guild
 
 The Study now links the 1988 Guild collection and Sankey side by side. The Guild page has 102 entries with independent filters and source links.
