@@ -1,3 +1,7 @@
+## 2026-12-27 - Quiet Library entrance
+
+The Theory directory leads to a separate, vertically grouped Library with four resource links. Existing collection URLs, search tools and recipe records are preserved; each collection links back to the Library. Jim approved publication; live verification pending.
+
 ## 2026-12-26 - Studio Glazes filters
 
 Added a responsive, combined filter bar matching the historical collections while retaining the five studio recipe cards and individual pages.

@@ -1,3 +1,7 @@
+## 2026-12-27 - Quiet Library entrance
+
+Prepared a script-free, vertically grouped Library landing page at public/library.html and pointed the Theory directory to it. Preserved the three collection URLs and all original catalogue scripts and studio cards; replaced each crowded resource navigation with a single Library return link. Verified all four landing links and order, Theory route, unique IDs, collection return links, original scripts and cards, and JavaScript syntax. Chromium and Playwright browser binaries are unavailable; visual and deployment verification pending. Jim approved publication on 2026-12-27. Next: verify the production workflow and live pages.
+
 ## 2026-12-26 - Studio Glazes filter bar
 
 Jim approved publication. Added name/keyword, ingredient, cone, firing, type, reset and live result count to public/studio-glazes.html, using the Triangle catalogue styling. Verified combined filters, unknown firing, no results, reset and dynamic option generation in Node; all five original cards byte-for-byte unchanged. Live verification pending deployment.
