@@ -1,3 +1,7 @@
+## 2026-12-27 - Observatory polling housekeeping
+
+Reduced public Observatory idle network refreshes to once per minute, retaining ten-second active refreshes and one-second display/expiry checks. No GENE sensing or control changes. Jim approved publication; live verification pending.
+
 ## 2026-12-27 - Quiet Library entrance
 
 The Theory directory leads to a separate, vertically grouped Library with four resource links. Existing collection URLs, search tools and recipe records are preserved; each collection links back to the Library. Jim approved publication; live verification pending.

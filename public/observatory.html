@@ -413,7 +413,8 @@
       const KILN_STATE_URL = "https://claycraze.com/gene/kiln_watch_latest.json";
       const MISSION_URL = "https://claycraze.com/gene/mission_control_latest.json";
       const FIRING_JOURNAL_URL = "/gene/firing_broadcast_latest.json";
-      const REFRESH_MS = 10000;
+      const ACTIVE_REFRESH_MS = 10000;
+      const IDLE_REFRESH_MS = 60000;
       const GENE_STALE_AFTER_SECONDS = 120;
 
       const $ = (id) => document.getElementById(id);
@@ -636,6 +637,7 @@
           lastSeen = measurements.readLocal(seenKey) || lastSeen;
           viewingMission = null;
           renderProbeChange();
+          return poll(true);
         }
       });
 
@@ -713,12 +715,33 @@
         }
       }
 
-      refresh();
-      refreshMission();
-      refreshFiringJournal();
-      window.setInterval(refresh, REFRESH_MS);
-      window.setInterval(refreshMission, REFRESH_MS);
-      window.setInterval(refreshFiringJournal, REFRESH_MS);
+      // Only the public display polls less often; evidence expiry and the clock
+      // continue to render every second. Unknown mission status retries promptly.
+      let lastPollStarted = -Infinity;
+      let pollInFlight = null;
+
+      function refreshInterval() {
+        const status = latestMission?.mission_status;
+        if (["COMPLETE", "ABORTED", "HOLD", "NO-GO", "IDLE"].includes(status)) {
+          return IDLE_REFRESH_MS;
+        }
+        if (status === "PLANNED" && !(Date.parse(latestMission.planned_ignition) > Date.now())) {
+          return IDLE_REFRESH_MS;
+        }
+        return ACTIVE_REFRESH_MS;
+      }
+
+      function poll(force = false) {
+        if (pollInFlight) return pollInFlight;
+        if (!force && Date.now() - lastPollStarted < refreshInterval()) return;
+        lastPollStarted = Date.now();
+        pollInFlight = Promise.allSettled([refresh(), refreshMission(), refreshFiringJournal()])
+          .finally(() => { pollInFlight = null; });
+        return pollInFlight;
+      }
+
+      poll();
+      window.setInterval(poll, ACTIVE_REFRESH_MS);
       window.setInterval(renderCountdown, 1000);
     })();
   </script>

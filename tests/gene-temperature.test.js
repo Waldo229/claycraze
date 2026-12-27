@@ -161,8 +161,9 @@ test('consolidated Kiln Watch links and live readings', async () => {
     }]
   };
   const intervals = [];
+  const listeners = {};
   const context = {
-    document: {getElementById: element, addEventListener() {}},
+    document: {getElementById: element, addEventListener(type, fn) {listeners[type] = fn;}},
     window: {
       GeneTemperature: {...gene, evaluate: data => gene.evaluate(data, clockNow)},
       GeneFiringMeasurements: require('../public/js/gene-firing-measurements'),
@@ -191,7 +192,7 @@ test('consolidated Kiln Watch links and live readings', async () => {
   const [, script] = html.match(/<script>([\s\S]*?)<\/script>/);
   vm.runInNewContext(script, context);
   await new Promise(resolve => setImmediate(resolve));
-  const refresh = intervals.find(item => item.ms === 10000).fn;
+  const refresh = () => listeners.visibilitychange();
   const tick = () => intervals.filter(item => item.ms === 1000).forEach(({fn}) => fn());
 
   assert.equal(element('countdownMission').textContent, 'Major Tom 4 · Mission complete.');
@@ -235,4 +236,90 @@ test('consolidated Kiln Watch links and live readings', async () => {
   assert.equal(element('soundLevel').textContent, '--');
   assert.equal(element('temperature').textContent, '-- °F');
   assert.equal(element('geneStateLabel').textContent, 'Current state unavailable');
+});
+
+test('Observatory polls at 60s idle, 10s active, refreshes on return and prevents overlap', async () => {
+  const html = fs.readFileSync('public/observatory.html', 'utf8');
+  const elements = new Map(), intervals = [], listeners = {}, requests = [];
+  let clockNow = now, missionStatus = 'COMPLETE', planned = null, missionOffline = false;
+  let release;
+  const element = id => {
+    if (!elements.has(id)) elements.set(id, {
+      style: {}, classList: {toggle() {}}, getAttribute(name) {return this[name];}
+    });
+    return elements.get(id);
+  };
+  const context = {
+    document: {hidden: false, getElementById: element, addEventListener(type, fn) {listeners[type] = fn;}},
+    window: {
+      GeneTemperature: {...gene, evaluate: data => gene.evaluate(data, clockNow)},
+      GeneFiringMeasurements: require('../public/js/gene-firing-measurements'),
+      setInterval(fn, ms) {intervals.push({fn, ms});}
+    },
+    Date: class extends Date {static now() {return clockNow;}},
+    AbortSignal, console: {warn() {}},
+    async fetch(url) {
+      requests.push(url.split('?')[0]);
+      if (release) await release.promise;
+      if (url.includes('mission_control_latest')) {
+        if (missionOffline) throw Error('offline');
+        return {ok: true, json: async () => ({mission_id: 'test', mission_status: missionStatus, planned_ignition: planned})};
+      }
+      if (url.includes('gene_state_latest')) return {ok: true, json: async () => ({generated_unix: clockNow/1000, arousal: 0.1})};
+      if (url.includes('kiln_watch_latest')) return {ok: true, json: async () => evidence(200, {evidence_generated_at: new Date(clockNow).toISOString()})};
+      if (url.includes('firing_broadcast_latest')) return {ok: true, json: async () => ({})};
+      throw Error('Unexpected feed: ' + url);
+    }
+  };
+  vm.runInNewContext(html.match(/<script>([\s\S]*?)<\/script>/)[1], context);
+  await new Promise(resolve => setImmediate(resolve));
+  const net = intervals.filter(i => i.ms === 10000);
+  assert.equal(net.length, 1);
+  assert.equal(intervals.filter(i => i.ms === 1000).length, 3);
+  assert.equal(requests.length, 4);
+  const advance = async (seconds, expected) => {
+    clockNow += seconds * 1000;
+    const before = requests.length;
+    await net[0].fn();
+    assert.equal(requests.length-before, expected);
+  };
+  for(let i=0;i<5;i++) await advance(10,0);
+  await advance(10,4);
+  missionStatus = 'PLANNED'; planned = new Date(clockNow + 3600000).toISOString();
+  await advance(60,4);
+  await advance(10,4);
+  missionStatus = 'GO'; await advance(10,4);
+  missionStatus = 'FIRING'; await advance(10,4);
+  missionStatus = 'COOLING'; await advance(10,4);
+  missionStatus = 'RECOVERY'; await advance(10,4);
+  missionStatus = 'COMPLETE'; await advance(10,4);
+  await advance(10,0);
+  missionStatus = 'HOLD';
+  await listeners.visibilitychange();
+  await advance(10,0);
+  missionStatus = 'NO-GO'; await advance(50,4);
+  await advance(10,0);
+  missionStatus = 'PLANNED'; planned = null; await advance(50,4);
+  await advance(10,0);
+  missionOffline = true; await advance(50,4);
+  await advance(10,4);
+  missionOffline = false; missionStatus = 'FIRING'; await advance(10,4);
+  let resolve; release = {promise: new Promise(r => {resolve=r;})};
+  clockNow += 10000;
+  const before = requests.length;
+  const pending = net[0].fn();
+  assert.equal(requests.length-before,4);
+  assert.equal(net[0].fn(),pending);
+  assert.equal(listeners.visibilitychange(),pending);
+  assert.equal(requests.length-before,4);
+  resolve(); await pending;
+  release = null;
+  await advance(10,4);
+  context.document.hidden = true;
+  const previous = requests.length;
+  await listeners.visibilitychange();
+  assert.equal(requests.length,previous);
+  context.document.hidden = false;
+  await listeners.visibilitychange();
+  assert.equal(requests.length-previous,4);
 });
