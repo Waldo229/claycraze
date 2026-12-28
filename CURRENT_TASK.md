@@ -1,3 +1,7 @@
+## 2026-12-27 - Restore Study navigation
+
+Restored Theory → The Study → individual collections. The legacy materials.html entrance now lists collections; Sankey moved to sankey.html, library.html remains a compatibility entrance. Collection return links and names are consistent. All three collection script blocks match source byte-for-byte; all four resource links and Theory route verified. Original recipe content retained. Jim approved production publication; deployment and live checks pending.
+
 ## 2026-12-27 - Observatory polling housekeeping
 
 Prepared mission-aware public Observatory polling: a single four-feed refresh cycle at 60 seconds for completed, aborted, HOLD, NO-GO, idle and unscheduled/expired planned missions; 10 seconds for an active countdown, GO, firing, cooling, recovery or unknown/unavailable mission status. Initial load and return to a visible tab refresh immediately; overlapping cycles are prevented. Existing one-second display clocks, evidence-expiry checks, thresholds, data URLs and GENE sensing/control are unchanged. Normal idle request rate drops from 1,440 to 240 per hour; detecting a new mission from idle can take up to 60 seconds, plus network latency. All 30 temperature/Observatory tests passed using local DOM fixtures; image filename existence was verified against the repository listing (local image files are placeholders). Browser/live verification pending. Jim approved publication on 2026-12-27. Next: verify deployment and live Observatory.

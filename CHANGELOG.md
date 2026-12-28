@@ -1,3 +1,7 @@
+## 2026-12-27 - Restore Study navigation
+
+Restored Theory → The Study → individual collections. The legacy materials.html entrance now lists collections; Sankey moved to sankey.html, library.html remains a compatibility entrance. Collection return links and names are consistent. All three collection script blocks match source byte-for-byte; all four resource links and Theory route verified. Original recipe content retained. Jim approved production publication; deployment and live checks pending.
+
 ## 2026-12-27 - Observatory polling housekeeping
 
 Reduced public Observatory idle network refreshes to once per minute, retaining ten-second active refreshes and one-second display/expiry checks. No GENE sensing or control changes. Jim approved publication; live verification pending.
