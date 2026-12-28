@@ -1,3 +1,7 @@
+## 2026-12-28 - Homepage coffee link and Gene display name
+
+Jim approved a discreet “Buy Jim Coffee” link immediately after Practice in the homepage navigation and requested the homepage display name Gene instead of GENE. Added a gold text link to the same verified Square checkout, opening a separate tab with noopener/noreferrer; existing Study button is unchanged. Updated both homepage Gene labels and their associated accessible descriptions, keeping the formal GENE project identity, routes and all other pages unchanged. Verified exact source changes, preserved all 19 existing hrefs and added only the single Square destination; inherited responsive header and wrapping nav CSS remain intact. No transaction initiated. Live visual and deployment checks pending.
+
 ## 2026-12-28 - Restore verified Study coffee contribution button
 
 Jim reported the private-window test worked and supplied a Square dashboard screenshot showing $5.00 net sales for December 28, then explicitly approved restoring the donation link. Restored the exact previously deployed public/materials.html blob with its original popup and fallback handling; no other page content changed. Previous deployment and actual Square checkout navigation were verified; the rollback was also verified live. No card details handled, no payment initiated by the assistant, and no Square account changes made. Jim's report and screenshot are the evidence of the successful test, not an independent receipt audit. Restoration deployment and live verification pending.

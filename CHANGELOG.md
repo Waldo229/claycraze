@@ -1,3 +1,7 @@
+## 2026-12-28 - Homepage coffee link and Gene display name
+
+Added a quiet Square coffee link after Practice and changed the two homepage display labels to Gene. Formal GENE identity and other pages remain unchanged.
+
 ## 2026-12-28 - Restore Study coffee contribution button
 
 Restored the previously verified optional Square button after Jim reported a successful test and approved republication.
