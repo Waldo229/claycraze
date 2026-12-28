@@ -1,3 +1,7 @@
+## 2026-12-28 - Study coffee contribution button
+
+Added an optional Square checkout link below The Study resources, with corrected popup handling and a normal-link fallback. Existing resources preserved; payment success not yet verified.
+
 ## 2026-12-27 - Restore Study navigation
 
 Restored Theory → The Study → individual collections. The legacy materials.html entrance now lists collections; Sankey moved to sankey.html, library.html remains a compatibility entrance. Collection return links and names are consistent. All three collection script blocks match source byte-for-byte; all four resource links and Theory route verified. Original recipe content retained. Jim approved production publication; deployment and live checks pending.

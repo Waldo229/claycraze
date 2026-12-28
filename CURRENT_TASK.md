@@ -1,3 +1,7 @@
+## 2026-12-28 - Study coffee contribution button
+
+Jim approved production publication. Added a restrained “Buy Jim a Cup of Coffee” Square checkout button below the existing Study note in public/materials.html. Corrected the missing checkout button ID in the supplied embed code, using a small desktop popup with a normal secure new-tab link on mobile or if a popup is blocked. All four study resource links and original content are unchanged. Six JavaScript mock checks passed (desktop, blocked popup, mobile, modified click, missing button, exception); exact source comparison confirmed additions only. No card data is collected on ClaycrazE. No payment attempted; successful transactions and live visual checks remain unverified. Next: verify production workflow and live button, then test a genuine contribution.
+
 ## 2026-12-27 - Restore Study navigation
 
 Restored Theory → The Study → individual collections. The legacy materials.html entrance now lists collections; Sankey moved to sankey.html, library.html remains a compatibility entrance. Collection return links and names are consistent. All three collection script blocks match source byte-for-byte; all four resource links and Theory route verified. Original recipe content retained. Jim approved production publication; deployment and live checks pending.
