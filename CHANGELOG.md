@@ -1,3 +1,7 @@
+## 2026-12-28 - Remove Study donation link
+
+Removed the optional Square coffee button and related code at Jim's request; restored the unchanged Study page.
+
 ## 2026-12-28 - Study coffee contribution button
 
 Added an optional Square checkout link below The Study resources, with corrected popup handling and a normal-link fallback. Existing resources preserved; payment success not yet verified.

@@ -16,10 +16,6 @@
     .library-nav a:hover { color:#fff2da; border-color:#d7a567; background:#254038; }
     .library-nav a:focus-visible { outline:2px solid #e6b477; outline-offset:4px; }
     .library-note { max-width:42rem; margin:2rem 0 0; color:#ccbfad; font:14px/1.6 system-ui; }
-    .study-support { margin-top:2.5rem; }
-    .study-support a { display:inline-block; max-width:100%; box-sizing:border-box; padding:.65rem 1rem; border:1px solid #79664d; border-radius:6px; color:#e6b477; font:15px/1.5 system-ui; text-decoration:none; overflow-wrap:anywhere; }
-    .study-support a:hover { color:#fff2da; border-color:#d7a567; background:#254038; }
-    .study-support a:focus-visible { outline:2px solid #e6b477; outline-offset:4px; }
   </style>
 </head>
 <body class="theory-page">
@@ -56,9 +52,6 @@
       </section>
     </nav>
     <p class="library-note">Historical formulas are preserved for study; inclusion is not validation for current materials or food-contact use.</p>
-    <div class="study-support">
-      <a id="embedded-checkout-modal-checkout-button" href="https://square.link/u/IKM7XSnY?src=embed" target="_blank" rel="noopener noreferrer">Buy Jim a Cup of Coffee</a>
-    </div>
   </main>
   <footer class="site-footer">
     <div class="footer-shell">
@@ -69,33 +62,5 @@
       </nav>
     </div>
   </footer>
-  <script>
-    (() => {
-      const button = document.getElementById('embedded-checkout-modal-checkout-button');
-      if (!button) return;
-      button.addEventListener('click', (event) => {
-        if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
-            event.shiftKey || event.altKey || window.innerWidth < 600) return;
-        const width = 500;
-        const height = Math.max(300, Math.round(window.innerHeight * .75));
-        const left = Math.round(window.screenX + (window.outerWidth - width) / 2);
-        const top = Math.round(window.screenY + (window.outerHeight - height) / 2);
-        let checkout;
-        try {
-          checkout = window.open('', '_blank',
-            'popup=yes,scrollbars=yes,width=' + width + ',height=' + height +
-            ',left=' + left + ',top=' + top);
-          if (!checkout) return;
-          checkout.opener = null;
-          checkout.location.href = button.href;
-        } catch (_) {
-          if (checkout) { try { checkout.close(); } catch (_) {} }
-          return;
-        }
-        event.preventDefault();
-        try { checkout.focus(); } catch (_) {}
-      });
-    })();
-  </script>
 </body>
 </html>

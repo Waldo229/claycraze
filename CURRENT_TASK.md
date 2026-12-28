@@ -1,3 +1,7 @@
+## 2026-12-28 - Withdraw Study donation link
+
+Jim requested removal after reporting that payments still do not work. Removed the Square link, related styling and popup script from public/materials.html. Exact source comparison confirms the page is byte-for-byte identical to its pre-donation version; all resources and navigation retained. The earlier integration deployment succeeded and Square checkout opened, but transactions were not verified. No Square account changes made. Jim requested removal from production; deployment and live verification pending.
+
 ## 2026-12-28 - Study coffee contribution button
 
 Jim approved production publication. Added a restrained “Buy Jim a Cup of Coffee” Square checkout button below the existing Study note in public/materials.html. Corrected the missing checkout button ID in the supplied embed code, using a small desktop popup with a normal secure new-tab link on mobile or if a popup is blocked. All four study resource links and original content are unchanged. Six JavaScript mock checks passed (desktop, blocked popup, mobile, modified click, missing button, exception); exact source comparison confirmed additions only. No card data is collected on ClaycrazE. No payment attempted; successful transactions and live visual checks remain unverified. Next: verify production workflow and live button, then test a genuine contribution.
