@@ -1,3 +1,7 @@
+## 2026-12-28 - Restore verified Study coffee contribution button
+
+Jim reported the private-window test worked and supplied a Square dashboard screenshot showing $5.00 net sales for December 28, then explicitly approved restoring the donation link. Restored the exact previously deployed public/materials.html blob with its original popup and fallback handling; no other page content changed. Previous deployment and actual Square checkout navigation were verified; the rollback was also verified live. No card details handled, no payment initiated by the assistant, and no Square account changes made. Jim's report and screenshot are the evidence of the successful test, not an independent receipt audit. Restoration deployment and live verification pending.
+
 ## 2026-12-28 - Withdraw Study donation link
 
 Jim requested removal after reporting that payments still do not work. Removed the Square link, related styling and popup script from public/materials.html. Exact source comparison confirms the page is byte-for-byte identical to its pre-donation version; all resources and navigation retained. The earlier integration deployment succeeded and Square checkout opened, but transactions were not verified. No Square account changes made. Jim requested removal from production; deployment and live verification pending.

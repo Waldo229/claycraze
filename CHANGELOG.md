@@ -1,3 +1,7 @@
+## 2026-12-28 - Restore Study coffee contribution button
+
+Restored the previously verified optional Square button after Jim reported a successful test and approved republication.
+
 ## 2026-12-28 - Remove Study donation link
 
 Removed the optional Square coffee button and related code at Jim's request; restored the unchanged Study page.
