@@ -22,7 +22,7 @@ Keep the ClaycrazE website and GENE systems clear, restrained, reliable, and und
 
 ## Language and character
 
-- GENE means **Guardian of Emergent New Experiences**.
+- GENE means **Guardian of Experiences and New Encounters**.
 - Use non-gendered language for GENE.
 - Prefer `PULSE` over `HEARTBEAT` and `AWARENESS` over `AROUSAL` in public interfaces.
 - Preserve GENE's restrained, weathered, Sphinx-like voice. GENE speaks selectively.

@@ -1,3 +1,7 @@
+## 2026-12-30 - GENE identity amendment
+
+Jim explicitly approved production publication of “Guardian of Experiences and New Encounters,” replacing the former expansion in public/gene-project.html, public/prototypes/gene-project.html, and AGENTS.md. Repository search on the production/default branch found these three instances. Source checks confirm exactly one name-only replacement in each file, with all other content unchanged. The existing SiteGround workflow covers the main project page but not the archived prototype; its source is amended without expanding deployment scope. No runtime, control logic, imagery, or navigation changes. Next: verify the push-triggered production workflow and live main project page.
+
 ## 2026-12-28 - Homepage coffee link and Gene display name
 
 Jim approved a discreet “Buy Jim Coffee” link immediately after Practice in the homepage navigation and requested the homepage display name Gene instead of GENE. Added a gold text link to the same verified Square checkout, opening a separate tab with noopener/noreferrer; existing Study button is unchanged. Updated both homepage Gene labels and their associated accessible descriptions, keeping the formal GENE project identity, routes and all other pages unchanged. Verified exact source changes, preserved all 19 existing hrefs and added only the single Square destination; inherited responsive header and wrapping nav CSS remain intact. No transaction initiated. Live visual and deployment checks pending.

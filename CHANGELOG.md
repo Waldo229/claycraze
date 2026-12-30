@@ -1,3 +1,7 @@
+## 2026-12-30 - GENE identity amendment
+
+Renamed GENE to Guardian of Experiences and New Encounters in the public project page, archived prototype source, and project instructions. Name-only change; Jim approved production publication. Existing deployment scope unchanged.
+
 ## 2026-12-28 - Homepage coffee link and Gene display name
 
 Added a quiet Square coffee link after Practice and changed the two homepage display labels to Gene. Formal GENE identity and other pages remain unchanged.
