@@ -133,6 +133,7 @@ test('consolidated Kiln Watch links and live readings', async () => {
   function element(id) {
     if (!elements.has(id)) elements.set(id, {
       style: {},
+      dataset: {},
       classList: {toggle() {}},
       getAttribute(name) { return this[name]; }
     });
@@ -195,6 +196,7 @@ test('consolidated Kiln Watch links and live readings', async () => {
   const refresh = () => listeners.visibilitychange();
   const tick = () => intervals.filter(item => item.ms === 1000).forEach(({fn}) => fn());
 
+  assert.equal(element('missionFiringStatus').textContent, '[COMPLETE]');
   assert.equal(element('countdownMission').textContent, 'Major Tom 4 · Mission complete.');
   assert.equal(element('countdownMinutes').textContent, '59');
   assert.equal(element('countdownSeconds').textContent, '00');
@@ -226,6 +228,7 @@ test('consolidated Kiln Watch links and live readings', async () => {
   assert.equal(element('countdownSeconds').textContent, '00');
   mission.mission_status = 'COOLING';
   tick();
+  assert.equal(element('missionFiringStatus').textContent, '[COOLING]');
   assert.equal(element('countdownHours').textContent, '01');
   assert.equal(element('countdownMinutes').textContent, '02');
   assert.equal(element('awareness').textContent, '0.00');
@@ -245,7 +248,7 @@ test('Observatory polls at 60s idle, 10s active, refreshes on return and prevent
   let release;
   const element = id => {
     if (!elements.has(id)) elements.set(id, {
-      style: {}, classList: {toggle() {}}, getAttribute(name) {return this[name];}
+      style: {}, dataset: {}, classList: {toggle() {}}, getAttribute(name) {return this[name];}
     });
     return elements.get(id);
   };
@@ -288,7 +291,9 @@ test('Observatory polls at 60s idle, 10s active, refreshes on return and prevent
   missionStatus = 'PLANNED'; planned = new Date(clockNow + 3600000).toISOString();
   await advance(60,4);
   await advance(10,4);
+  assert.equal(element('missionFiringStatus').textContent, '[PLANNED]');
   missionStatus = 'GO'; await advance(10,4);
+  assert.equal(element('missionFiringStatus').textContent, '[GO]');
   missionStatus = 'FIRING'; await advance(10,4);
   missionStatus = 'COOLING'; await advance(10,4);
   missionStatus = 'RECOVERY'; await advance(10,4);
@@ -296,12 +301,15 @@ test('Observatory polls at 60s idle, 10s active, refreshes on return and prevent
   await advance(10,0);
   missionStatus = 'HOLD';
   await listeners.visibilitychange();
+  assert.equal(element('missionFiringStatus').textContent, '[ON HOLD]');
   await advance(10,0);
   missionStatus = 'NO-GO'; await advance(50,4);
+  assert.equal(element('missionFiringStatus').textContent, '[NO GO]');
   await advance(10,0);
   missionStatus = 'PLANNED'; planned = null; await advance(50,4);
   await advance(10,0);
   missionOffline = true; await advance(50,4);
+  assert.equal(element('missionFiringStatus').textContent, '[UNAVAILABLE]');
   await advance(10,4);
   missionOffline = false; missionStatus = 'FIRING'; await advance(10,4);
   let resolve; release = {promise: new Promise(r => {resolve=r;})};

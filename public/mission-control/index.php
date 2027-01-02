@@ -853,7 +853,7 @@ if (isset($_GET['firing_notes'])) {
             <button type="button" class="mc-button" id="savePlan" disabled
               data-owner="<?= hash('sha256', $user) ?>">SAVE PLAN &amp; START COUNTDOWN</button>
           </div>
-          <p class="inline-note" id="planFeedback" role="status">Plans save in this browser until you run preflight to publish them.</p>
+          <p class="inline-note" id="planFeedback" role="status">Save publishes the planned countdown. Run preflight separately to assess readiness.</p>
           <h3 id="clockLabel">No countdown scheduled</h3>
           <div class="countdown" aria-label="Countdown">
             <div class="count-box">
@@ -1076,6 +1076,7 @@ if (isset($_GET['firing_notes'])) {
       let COMMANDS_ENABLED = false;
       let preflightInProgress = false;
       let launchInProgress = false;
+      let planSaving = false;
       let missionVersion = {mission_id: null, revision: 0};
       let missionRecord = {};
       const commandButtons = [...document.querySelectorAll('[data-command]')];
@@ -1142,7 +1143,7 @@ if (isset($_GET['firing_notes'])) {
         $("noteReviewStatus").textContent = "Awaiting Cosmo's next review.";
         $("firingNotesPermalink").hidden = !id || !!savedNotesMission;
         if (!id) {
-          $("notesStatus").textContent = "Run preflight to publish the plan before adding mission notes.";
+          $("notesStatus").textContent = "Save the firing plan before adding mission notes.";
           return;
         }
         $("firingNotesPermalink").href = `/mission-control/?page=firing-notes&notes_mission=${encodeURIComponent(id)}`;
@@ -1260,7 +1261,7 @@ if (isset($_GET['firing_notes'])) {
           COOLING:['FIRING','OBSERVING','UNDERWAY'], COMPLETE:['COOLING'],
           'NEW MISSION':['SCRUBBED','ABORTED','COMPLETE']
         };
-        commandButtons.forEach(button => button.disabled = !COMMANDS_ENABLED || !states[button.dataset.command]?.includes(publicMissionStatus));
+        commandButtons.forEach(button => button.disabled = planSaving || !COMMANDS_ENABLED || !states[button.dataset.command]?.includes(publicMissionStatus));
         updateLaunchAvailability();
       }
       async function bridgeFetch(url, options = {}) {
@@ -1510,7 +1511,7 @@ if (isset($_GET['firing_notes'])) {
       window.setInterval(refreshForecast, 15000);
 
       async function sendMissionCommand(command) {
-        if (!COMMANDS_ENABLED) return;
+        if (!COMMANDS_ENABLED || planSaving) return;
         if (['GO', 'RESUME COUNT', 'CONFIRM IGNITION'].includes(command) && (missionRecord.preflight_target !== buildPreflightTarget() || new Date(missionRecord.planned_ignition).getTime() !== new Date($("launchTime").value).getTime() || missionRecord.mission_name !== ($("missionName").value.trim() || 'Unnamed firing mission'))) {
           throw new Error('The plan has changed. Publish it and run preflight before proceeding.');
         }
@@ -1525,7 +1526,7 @@ if (isset($_GET['firing_notes'])) {
             else field.value = '';
           });
           $("sitterFitted").checked = true;
-          $("planFeedback").textContent = "Save the new plan in this browser to begin counting down.";
+          $("planFeedback").textContent = "Save the new plan to publish the countdown.";
           geneReadiness = 'NOT READY'; lastPreflightPayload = null; geneLimitations = [];
           renderReadiness(); syncKilnLogic(); updateCountdown();
         }
@@ -1560,33 +1561,59 @@ if (isset($_GET['firing_notes'])) {
             if (typeof value === "boolean" && field.matches('[type=checkbox],[type=radio]')) field.checked = value;
             else if (typeof value === "string" && !field.matches('[type=checkbox],[type=radio]')) field.value = value;
           }
-          countdownTime = plan.time;
           const when = new Date(plan.time);
           $("launchTime").value = new Date(when.getTime() - when.getTimezoneOffset()*60000).toISOString().slice(0,16);
-          $("planFeedback").textContent = "Local plan restored. Run preflight to publish it.";
+          $("planFeedback").textContent = "Local draft restored. Save Plan to publish it.";
           syncKilnLogic();
         } catch {
           $("planFeedback").textContent = "Cannot read the local plan. Check browser storage.";
         }
       }
-      $("savePlan").addEventListener("click", () => {
+      $("savePlan").addEventListener("click", async () => {
         if (!canPlan() || $("savePlan").disabled) return;
         const errors = missionValidationErrors();
         const time = new Date($("launchTime").value);
         if (!(time.getTime() > Date.now())) errors.push("Choose a future ignition time.");
         renderMissionValidation(errors);
         if (errors.length) return;
-        const fields = Object.fromEntries(planInputs.map(field => [field.id,
+        const snapshot = () => Object.fromEntries(planInputs.map(field => [field.id,
           field.matches('[type=checkbox],[type=radio]') ? field.checked : field.value]));
+        const fields = snapshot();
+        const version = planVersion();
+        const draft = JSON.stringify({version, fields, time:time.toISOString()});
+        let draftStored = false;
         try {
-          localStorage.setItem(planKey(), JSON.stringify({version:planVersion(), fields, time:time.toISOString()}));
-        } catch {
-          $("planFeedback").textContent = "Plan not saved. Check browser storage and try again.";
-          return;
+          localStorage.setItem(planKey(), draft);
+          draftStored = true;
+        } catch { /* Browser storage is optional; the bridge is authoritative. */ }
+        planSaving = true;
+        geneReadiness = "NOT READY";
+        lastPreflightPayload = null;
+        geneLimitations = [];
+        $("ackLimitations").checked = false;
+        renderReadiness();
+        commandButtons.forEach(button => button.disabled = true);
+        $("planFeedback").textContent = "Publishing the planned countdown…";
+        try {
+          const result = await publishPublicMission("PLANNED", "Mission planned. Awaiting preflight and operator decision.");
+          if (!result.mission_record || result.mission_record.mission_status !== "PLANNED" ||
+              Date.parse(result.mission_record.planned_ignition) !== time.getTime()) {
+            throw new Error("The published plan could not be verified.");
+          }
+          try {
+            if (localStorage.getItem(planKey()) === draft) localStorage.removeItem(planKey());
+          } catch { /* The confirmed bridge record takes priority. */ }
+          $("planFeedback").textContent = JSON.stringify(snapshot()) === JSON.stringify(fields)
+            ? "Plan published. The public countdown is scheduled. Run preflight separately."
+            : "Plan published. New edits are unsaved; save again to update the countdown.";
+        } catch (error) {
+          $("planFeedback").textContent = "Publication not verified. " +
+            (draftStored ? "A local draft was retained. " : "") + error.message;
+        } finally {
+          planSaving = false;
+          syncMission(missionRecord);
+          updateLaunchAvailability();
         }
-        countdownTime = time.toISOString();
-        $("planFeedback").textContent = "Saved in this browser. Run preflight when ready to publish the plan.";
-        updateCountdown();
       });
       for (const field of planInputs) field.addEventListener("input", () => {
         if (!canPlan()) return;
@@ -1756,7 +1783,7 @@ if (isset($_GET['firing_notes'])) {
           enabled = false;
         }
 
-        const requestPending = preflightInProgress || launchInProgress;
+        const requestPending = planSaving || preflightInProgress || launchInProgress;
         $("savePlan").disabled = !canPlan() || requestPending;
         $("evaluateButton").disabled = !COMMANDS_ENABLED || requestPending ||
           !["PLANNED", "NO-GO", "HOLD"].includes(publicMissionStatus);

@@ -95,12 +95,14 @@
       text-transform: uppercase;
     }
 
-    .mission-firing-status {
-      margin-inline-start: 0.6em;
-      color: #ff746d;
-      font-size: 1.2em;
-      font-weight: 700;
-    }
+    .mission-status { margin: 0 0 12px; }
+    .mission-status strong { font-weight: 700; }
+    .mission-status strong[data-state="GO"],
+    .mission-status strong[data-state="COMPLETE"] { color: var(--gene-green); }
+    .mission-status strong[data-state="HOLD"] { color: #d3a558; }
+    .mission-status strong[data-state="NO-GO"],
+    .mission-status strong[data-state="FIRING"],
+    .mission-status strong[data-state="ABORTED"] { color: #ff746d; }
 
     .mission-clock { margin-bottom: 22px; }
 
@@ -335,9 +337,9 @@
         <section class="panel full" id="currentField">
           <h2 class="panel-title">Current Field</h2>
           <section class="mission-clock" id="missionCountdownPanel" aria-labelledby="missionCountdownTitle">
+            <p class="mission-status">Mission status is: <strong id="missionFiringStatus" role="status">[UNAVAILABLE]</strong></p>
             <h3 class="panel-title" id="missionCountdownTitle">
               <span id="missionClockLabel">Countdown to planned ignition</span>
-              <strong class="mission-firing-status" id="missionFiringStatus" hidden>FIRING</strong>
             </h3>
             <p id="countdownMission">Checking the firing schedule…</p>
             <dl class="mission-countdown" id="missionCountdown" role="timer" aria-labelledby="missionCountdownTitle">
@@ -480,8 +482,20 @@
 
         $("missionClockLabel").textContent = underway || finished
           ? "T+ Mission elapsed time" : "Countdown to planned ignition";
-        $("missionFiringStatus").hidden = status !== "FIRING";
-        const name = (scheduled || status === "HOLD" || underway || finished) && mission.mission_name;
+        const labels = {
+          PLANNED: "PLANNED", GO: "GO", HOLD: "ON HOLD", "NO-GO": "NO GO",
+          SCRUBBED: "SCRUBBED", FIRING: "FIRING", OBSERVING: "OBSERVING",
+          UNDERWAY: "UNDERWAY", COOLING: "COOLING", RECOVERY: "RECOVERY",
+          COMPLETE: "COMPLETE", ABORTED: "ABORTED", IDLE: "IDLE"
+        };
+        const label = Object.prototype.hasOwnProperty.call(labels, status) ? labels[status] : "UNAVAILABLE";
+        const indicator = $("missionFiringStatus");
+        const displayed = "[" + label + "]";
+        if (indicator.textContent !== displayed) indicator.textContent = displayed;
+        indicator.dataset.state = label === "UNAVAILABLE" ? "" : status;
+        const name = mission?.mission_name;
+        if (status === "NO-GO") message = "Awaiting operator decision.";
+        if (status === "SCRUBBED") message = "Launch cancelled.";
         $("countdownMission").textContent = [name, message].filter(Boolean).join(" · ");
 
         const digits = (value) => Number.isFinite(value) ? String(value).padStart(2, "0") : "—";
@@ -722,7 +736,7 @@
 
       function refreshInterval() {
         const status = latestMission?.mission_status;
-        if (["COMPLETE", "ABORTED", "HOLD", "NO-GO", "IDLE"].includes(status)) {
+        if (["COMPLETE", "ABORTED", "SCRUBBED", "HOLD", "NO-GO", "IDLE"].includes(status)) {
           return IDLE_REFRESH_MS;
         }
         if (status === "PLANNED" && !(Date.parse(latestMission.planned_ignition) > Date.now())) {
