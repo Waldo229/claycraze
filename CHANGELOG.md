@@ -1,3 +1,7 @@
+## 2027-01-01 - Separate public Observatory and private Mission Control
+
+Removed the Mission Control link from the public Mission Journal and made the old public mission-control.html forward to the Observatory. Preserved the authenticated operator entrance and all control logic. Jim approved the change; live publication verification pending.
+
 ## 2026-12-30 - GENE identity amendment
 
 Renamed GENE to Guardian of Experiences and New Encounters in the public project page, archived prototype source, and project instructions. Name-only change; Jim approved production publication. Existing deployment scope unchanged.
